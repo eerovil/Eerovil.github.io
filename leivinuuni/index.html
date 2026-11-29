@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leivinuunin lämmitys – ohje</title>
+<meta name="description" content="Selkeä, lähteisiin perustuva ohje leivinuunin lämmittämiseen ilman mittareita: mitä katsoa, kuulla ja haistaa.">
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--text:#1c1a17;--muted:#6b655c;--line:#e6e1d8;--accent:#b4521e;--accent2:#1b64be;--warn:#a3261b;--warnbg:#fdecea;--okbg:#eef6ee;--tag:#f3efe7;--sT:#1f7a3a;--ontext:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#171513;--card:#211e1b;--text:#f1ece4;--muted:#a69f94;--line:#38332d;--accent:#e88a52;--accent2:#84b9f3;--warn:#ff8a7e;--warnbg:#3a1f1c;--okbg:#1d2a1e;--tag:#2c2824;--sT:#7fd49a;--ontext:#1c1a17}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px 16px 32px}
+h1{font-size:1.6rem;line-height:1.2;margin:8px 0 6px}
+h2{font-size:1.2rem;margin:0 0 8px}
+p{margin:.5em 0}
+.lead{color:var(--muted);margin:0 0 14px}
+a{color:var(--accent2)}
+sup a{text-decoration:none;font-size:.75em;padding:0 1px}
+sup a.sT{color:var(--sT)}sup a.sO{color:var(--accent2)}sup a.sK{color:var(--muted)}sup a.sP{color:var(--muted)}sup a.sH{color:var(--warn)}
+.res{display:block;margin-top:.3em;font-size:.88rem;color:var(--muted)}.res>b,.tT{color:var(--sT)}
+.kinds{margin:8px 0 14px;padding:0;list-style:none;font-size:.9rem}.kinds li{margin:.25em 0;padding-left:1.6em;text-indent:-1.6em}.kinds b{display:inline-block;min-width:1.6em;text-indent:0}
+.srcgroup{font-size:1rem;margin:14px 0 4px}
+nav.steps{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 -16px 8px;padding-left:16px;padding-right:16px;border-bottom:1px solid var(--line);scrollbar-width:none}
+nav.steps a{flex:0 0 auto;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.9rem}
+section.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;scroll-margin-top:60px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:var(--ontext);font-weight:700;font-size:.9rem;margin-right:8px;vertical-align:.1em}
+ol.do,ul.do{padding-left:1.2em;margin:.4em 0}
+ol.do li,ul.do li{margin:.45em 0}
+.tag{display:inline-block;font-size:.72rem;line-height:1.3;padding:1px 7px;border-radius:9px;background:var(--tag);color:var(--muted);border:1px solid var(--line);white-space:nowrap;vertical-align:.1em}
+.box{border-radius:10px;padding:10px 12px;margin:10px 0}
+.warn{background:var(--warnbg);border-left:4px solid var(--warn)}
+.ok{background:var(--okbg)}
+.see{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
+.see div{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.see b{display:block}
+.see .then{color:var(--muted)}
+.see .then::before{content:"→ ";color:var(--accent)}
+.src{list-style:none;padding-left:0}.src li{margin:.4em 0;font-size:.9rem;word-break:break-word}
+.small{font-size:.88rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<h1>Leivinuunin lämmitys</h1>
+<p class="lead">Ohje ilman mittareita: mitä katsoa, kuulla ja haistaa. Pieni kirjain ja numero vievät lähteeseen; kirjain kertoo, kuinka vahva lähde on. <span class="tag">kokemussääntö</span> tarkoittaa ohjetta, jolle ei löytynyt lähdettä mutta joka on annettu, jotta ohje olisi yksiselitteinen.</p>
+<ul class="kinds">
+<li><b style="color:var(--sT)">T</b> tutkimus tai standardin mukainen mittaus: mitattu tulos</li>
+<li><b style="color:var(--accent2)">O</b> viranomaisen, tutkimuslaitoksen tai alan järjestön opas: suositus, ei vertailevaa tutkimusta</li>
+<li><b style="color:var(--muted)">K</b> uunin valmistajan käyttöohje: koskee ensisijaisesti sen omia uuneja</li>
+<li><b style="color:var(--muted)">P</b> mittarin valmistajan tuotetieto</li>
+<li><b style="color:var(--warn)">H</b> heikko lähde: blogi tai keskustelupalsta</li>
+</ul>
+<p class="small">Useimmat ohjeet perustuvat oppaisiin (O) ja käyttöohjeisiin (K). Kohdat, joista löytyi mittauksia, on merkitty <b class="tT">Tutkittu</b>: tutkimus tukee kuivia puita, kohtuullista pesällistä, runsasta ilmaa liekkien aikana ja hiillosvaiheen häkää. Päältä sytyttämisestä tulokset ovat ristiriitaisia. Savun väriä, ääntä tai muita aistihavaintoja ei ole verrattu mitattuihin päästöihin.</p>
+
+<nav class="steps" aria-label="Vaiheet">
+<a href="#puut">1 Puut</a><a href="#sytytys">2 Sytytys</a><a href="#palo">3 Palaminen</a><a href="#lisays">4 Lisäys</a><a href="#valmis">5 Riittää</a><a href="#hiillos">6 Hiillos ja pelti</a><a href="#paisto">7 Paisto</a><a href="#merkit">Merkit</a><a href="#mittari">Mittari</a><a href="#lahteet">Lähteet</a>
+</nav>
+
+<section class="card" id="puut">
+<h2><span class="num">1</span>Puut ja määrä</h2>
+<ol class="do">
+<li><b>Kuivat puut.</b> Kosteus 15–20 %<sup><a class="sO" href="#l2">O2</a><a class="sO" href="#l4">O4</a></sup>. Ilman mittaria: kaksi kuivaa pilkettä <b>helähtää terävästi</b> toisiaan vasten lyötäessä<sup><a class="sO" href="#l5">O5</a></sup>, kuiva puu on <b>kevyttä</b><sup><a class="sO" href="#l3">O3</a></sup>, ja tuore puu <b>sihisee</b> palaessaan<sup><a class="sO" href="#l5">O5</a></sup>. <span class="res"><b>Tutkittu:</b> 30 % kosteat puut tuottivat kamiinassa noin 2,5–5 kertaa enemmän häkää, hiilivetyjä ja hiukkasia kuin 14 % puut<sup><a class="sT" href="#l22">T22</a></sup>. Hyvin kuivat (11 %) puut taas lisäsivät kiukaissa PAH-yhdisteitä ja nokea<sup><a class="sT" href="#l23">T23</a></sup>.</span></li>
+<li>Tuo puut sisälle <b>1–2 vuorokautta</b> ennen lämmitystä<sup><a class="sO" href="#l3">O3</a></sup>.</li>
+<li>Koko: ensimmäiseen pesälliseen noin <b>0,5 kg / 5 cm</b> paksuisia, seuraaviin noin <b>1 kg / 10 cm</b><sup><a class="sO" href="#l1">O1</a></sup>. <span class="res"><b>Tutkittu:</b> perinteisessä varaavassa uunissa pienet puut tuottivat samankokoisella pesällisellä 2–9 kertaa enemmän päästöjä kuin isot<sup><a class="sT" href="#l21">T21</a></sup>. Pieniä puita kannattaa siis käyttää vain sytytykseen.</span></li>
+<li><b>Määrä kerralla:</b> pesällinen on tavallisesti 3–5 kg<sup><a class="sO" href="#l1">O1</a></sup>. Täytä pesä <b>korkeintaan puolilleen</b><sup><a class="sO" href="#l3">O3</a></sup> (lähteiden tiukin raja; toiset sallivat 2/3<sup><a class="sO" href="#l4">O4</a></sup>). <span class="res"><b>Tutkittu:</b> kaksinkertainen pesällinen nosti varaavan uunin päästöt 2–4-kertaisiksi<sup><a class="sT" href="#l21">T21</a></sup>, ja kun kamiinan pesä oli yli puolillaan ja halot 1,5 kg:n kokoisia, päästöt nousivat 5–10-kertaisiksi<sup><a class="sT" href="#l20">T20</a></sup>.</span></li>
+<li><b>Koko lämmityksen enimmäismäärä vaihtelee uunin mukaan</b> – katso se oman uunisi ohjeesta: esimerkiksi 18, 20 tai 25 kg<sup><a class="sK" href="#l6">K6</a><a class="sK" href="#l9">K9</a></sup>. Jos ohjetta ei ole, <b>kysy enimmäismäärä uunin valmistajalta tai nuohoojalta</b>. Älä päättele sitä uunin painosta: raja on mallikohtainen. <span class="tag">kokemussääntö</span></li>
+</ol>
+</section>
+
+<section class="card" id="sytytys">
+<h2><span class="num">2</span>Sytytys</h2>
+<ol class="do">
+<li><b>Avaa pelti ja ilmaluukut kokonaan.</b> Avaa myös sytytyspelti, jos uunissa on sellainen. <span class="tag">kokemussääntö</span></li>
+<li><b>Tarkista veto:</b> polta tulitikkua suuluukun aukossa. Jos liekki ei taivu pesään päin, esilämmitä hormia<sup><a class="sO" href="#l1">O1</a></sup>.</li>
+<li><b>Ladonta:</b> klapi poikittain pesän takaosaan, puut sen varaan, ja pienet sytytyspuut päällimmäisiksi<sup><a class="sK" href="#l10">K10</a><a class="sK" href="#l6">K6</a></sup>.</li>
+<li><b>Sytytä päältä</b><sup><a class="sO" href="#l3">O3</a><a class="sO" href="#l4">O4</a></sup>. <span class="res"><b>Tutkittu:</b> tulokset ovat ristiriitaisia. Yhdessä tutkimuksessa päältä sytyttäminen vähensi hiukkasia 50–80 %<sup><a class="sT" href="#l20">T20</a></sup>, toisessa siitä ei ollut etua<sup><a class="sT" href="#l22">T22</a></sup>, eikä tutkimuskatsaus suosittele yleisesti kumpaakaan tapaa<sup><a class="sT" href="#l25">T25</a></sup>. Selvää on, että pienet sytytyspuut kuuluvat mukaan: ilman niitä hiilivetyjä syntyi yli nelinkertaisesti<sup><a class="sT" href="#l22">T22</a></sup>.</span></li>
+<li>Pidä ilmat täysillä <b>ensimmäiset 15–20 minuuttia</b><sup><a class="sK" href="#l9">K9</a></sup>.</li>
+<li>Sulje sytytyspelti, kun tuli on kunnolla syttynyt. Sen pitäminen pitkään auki voi ylikuumentaa hormin<sup><a class="sK" href="#l7">K7</a></sup>. <span class="tag">kokemussääntö: viimeistään 15 min kohdalla</span></li>
+</ol>
+</section>
+
+<section class="card" id="palo">
+<h2><span class="num">3</span>Palamisen aikana</h2>
+<ol class="do">
+<li><b>Katso savua piipusta</b> parin minuutin kuluttua sytytyksestä tai lisäyksestä. Savu tummuu aina hetkeksi, mutta sen pitää <b>vaalentua muutamassa minuutissa</b><sup><a class="sO" href="#l3">O3</a></sup>. Vaalea, heikosti näkyvä ja hajuton savu on merkki onnistumisesta<sup><a class="sO" href="#l5">O5</a></sup>.</li>
+<li><b>Tumma tai kitkerälle haiseva savu</b> = liian vähän ilmaa tai märät puut<sup><a class="sO" href="#l3">O3</a></sup>. Avaa ilmat täysille; jos ei auta, puut ovat liian märkiä tai pesässä on liikaa puuta. <span class="tag">kokemussääntö</span></li>
+<li><b>Tasainen kova humina ja rauhaton liekki</b> = yleensä liian kova veto<sup><a class="sK" href="#l8">K8</a></sup>. Pienennä <b>ilmaluukkuja, älä peltiä</b><sup><a class="sO" href="#l3">O3</a></sup>.</li>
+<li><b>Rytmikäs puhina tai humpsahtelu</b> (liekki sammuu ja syttyy, savua voi tulla sisään) = todennäköisesti <b>liian vähän ilmaa</b><sup><a class="sH" href="#l19">H19</a></sup>: avaa ilmaluukut täysille, älä lisää puuta. <span class="tag">heikko lähde</span></li>
+<li><b>Savua tulee sisään:</b> savussa voi olla häkää. Älä lisää puuta. Tuuleta, jos se on turvallista. Jos häkävaroitin hälyttää tai jollakulla on päänsärkyä, huimausta tai pahoinvointia: <b>kaikki ulos ja soita 112</b>. Anna nuohoojan tarkistaa hormi ja veto ennen seuraavaa lämmitystä. <span class="tag">kokemussääntö</span></li>
+<li>Älä kohentele turhaan. Liekkipalon aikana tarvitaan runsaasti ilmaa<sup><a class="sO" href="#l1">O1</a></sup>, joten pidä ilmaluukut auki niin kauan kuin liekkejä on, ellei veto ole liian kova (kohta yllä). <span class="tag">kokemussääntö: luukku kiinni, ilmaluukut auki</span> <span class="res"><b>Tutkittu:</b> kun varaavassa uunissa poltettiin kytien (ilmat kiinni, iso pesällinen pieniä puita), häkää syntyi 3,5-kertaisesti ja pienhiukkasia noin kuusinkertaisesti<sup><a class="sT" href="#l21">T21</a></sup>.</span></li>
+</ol>
+</section>
+
+<section class="card" id="lisays">
+<h2><span class="num">4</span>Puiden lisäys</h2>
+<ol class="do">
+<li>Lisää vasta, kun edellinen pesällinen on palanut <b>lähes hiillokselle</b> ja näkyvissä on vain <b>pieniä, mutta selviä liekkejä</b><sup><a class="sO" href="#l1">O1</a><a class="sK" href="#l7">K7</a><a class="sK" href="#l8">K8</a></sup>. <span class="res"><b>Tutkittu:</b> kun puut lisättiin vasta pitkään liekkien sammumisen jälkeen, ne kytivät 15–20 minuuttia ennen syttymistä ja päästöt kasvoivat<sup><a class="sT" href="#l22">T22</a></sup>.</span></li>
+<li>Vedä hiilet pesän reunoille ennen lisäystä<sup><a class="sK" href="#l6">K6</a></sup>.</li>
+<li>Tyypillisesti 2–3 pesällistä riittää<sup><a class="sK" href="#l9">K9</a></sup>, ja kaksi pesällistä palaa noin 1,5–2 tunnissa<sup><a class="sO" href="#l3">O3</a></sup>.</li>
+</ol>
+</section>
+
+<section class="card" id="valmis">
+<h2><span class="num">5</span>Milloin on lämmitetty tarpeeksi</h2>
+<ol class="do">
+<li><b>Noki palaa pois:</b> pesän sisäpinnat muuttuvat tummista <b>vaaleiksi</b>. Silloin palaminen on onnistunut<sup><a class="sO" href="#l1">O1</a><a class="sO" href="#l2">O2</a></sup>, lämpö alkaa riittää<sup><a class="sK" href="#l10">K10</a></sup>, ja polton voi lopettaa<sup><a class="sK" href="#l9">K9</a></sup>.</li>
+<li>Älä ylitä uunin enimmäismäärää (vaihe 1), vaikka noki ei olisi kokonaan palanut. <span class="tag">kokemussääntö</span></li>
+</ol>
+</section>
+
+<section class="card" id="hiillos">
+<h2><span class="num">6</span>Hiillos ja pelti</h2>
+<ol class="do">
+<li>Kun liekit hiipuvat: <b>vähennä luukusta tulevaa ilmaa ja kohenna tummuneet kekäleet</b><sup><a class="sO" href="#l1">O1</a><a class="sO" href="#l4">O4</a></sup>. Leivinuunissa hiillos vedetään etu- tai takaosaan palamaan loppuun<sup><a class="sO" href="#l1">O1</a></sup>.</li>
+<li><b>Pelti pienemmälle vasta, kun sinisiä liekkejä ei näy</b><sup><a class="sO" href="#l1">O1</a><a class="sO" href="#l4">O4</a></sup>.</li>
+<li><b>Pelti kokonaan kiinni vasta, kun hehkuvia kekäleitä ei enää ole</b><sup><a class="sO" href="#l3">O3</a></sup>. Kun olet pienentänyt peltiä, tarkista hiillos 10–15 minuutin kuluttua; jos se on sammunut, sulje pelti<sup><a class="sO" href="#l5">O5</a></sup>.</li>
+</ol>
+<div class="box warn"><b>Häkävaara.</b> Häkä on hajuton, mauton ja väritön<sup><a class="sK" href="#l6">K6</a></sup>. Jos pelti suljetaan liian aikaisin, häkä pääsee sisälle. Kun olet epävarma, odota vielä. <span class="res"><b>Tutkittu:</b> modernissa varaavassa uunissa hiillosvaihe tuotti aina moninkertaisesti enemmän häkää kuin liekkipalo<sup><a class="sT" href="#l24">T24</a></sup>.</span></div>
+</section>
+
+<section class="card" id="paisto">
+<h2><span class="num">7</span>Paistaminen</h2>
+<ol class="do">
+<li>Ennen kuin laitat leivonnaiset uuniin, anna uunin <b>tasaantua 15–30 minuuttia</b><sup><a class="sO" href="#l2">O2</a></sup>.</li>
+<li>Mittaa paistolämpö <b>arinalämpömittarilla</b> (uunin pohjalle laitettava mittari), kun pellit on suljettu<sup><a class="sK" href="#l8">K8</a></sup>. Siitä näet, mihin lämpöön puumääräsi riitti<sup><a class="sK" href="#l10">K10</a></sup>; seuraavalla kerralla tiedät, paljonko puuta tarvitset.</li>
+<li>Ruisleipää, karjalanpiirakoita tai pizzaa varten uuni kannattaa yleensä lämmittää jo <b>edellisenä päivänä</b><sup><a class="sO" href="#l2">O2</a></sup>.</li>
+</ol>
+<p><b>Ilman mittaria, jauhotesti:</b> Ripottele jauhoja uunin pohjalle. Jos ne ruskistuvat tasaisesti 10–15 sekunnissa, lämpö sopii; jos ne palavat heti, uuni on liian kuuma<sup><a class="sH" href="#l11">H11</a></sup>. <span class="tag">heikko lähde: kaupan blogi</span></p>
+</section>
+
+<section class="card" id="merkit">
+<h2>Näet tai kuulet → tee näin</h2>
+<div class="see">
+<div><b>Liekki ei taivu pesään päin tulitikkutestissä</b><span class="then">Esilämmitä hormia ennen sytytystä<sup><a class="sO" href="#l1">O1</a></sup></span></div>
+<div><b>Savu pysyy tummana yli muutaman minuutin</b><span class="then">Ilmat täysille; seuraavalla kerralla kuivemmat puut tai pienempi pesällinen<sup><a class="sO" href="#l3">O3</a></sup></span></div>
+<div><b>Savu haisee kitkerältä</b><span class="then">Liian vähän ilmaa tai märät puut<sup><a class="sO" href="#l3">O3</a></sup></span></div>
+<div><b>Puu sihisee</b><span class="then">Puu on tuoretta<sup><a class="sO" href="#l5">O5</a></sup></span></div>
+<div><b>Tasainen kova humina, rauhaton liekki</b><span class="then">Pienennä ilmaluukkuja, ei peltiä<sup><a class="sO" href="#l3">O3</a><a class="sK" href="#l8">K8</a></sup></span></div>
+<div><b>Rytmikäs puhina tai humpsahtelu</b><span class="then">Ilmat täysille, ei lisää puuta<sup><a class="sH" href="#l19">H19</a></sup> <span class="tag">heikko lähde</span></span></div>
+<div><b>Savua tulee sisään</b><span class="then">Ei lisää puuta; tuuleta, jos turvallista. Häkävaroitin tai oireita: kaikki ulos, soita 112. Nuohooja tarkistaa hormin ennen seuraavaa lämmitystä. <span class="tag">kokemussääntö</span></span></div>
+<div><b>Isot liekit vielä palavat</b><span class="then">Älä lisää puita vielä<sup><a class="sO" href="#l5">O5</a></sup></span></div>
+<div><b>Pienet, selvät liekit, puut lähes hiillosta</b><span class="then">Lisää seuraava pesällinen<sup><a class="sK" href="#l7">K7</a></sup></span></div>
+<div><b>Pesän pinnat vaaleat</b><span class="then">Lopeta puiden lisääminen<sup><a class="sK" href="#l9">K9</a></sup></span></div>
+<div><b>Sinisiä liekkejä hiilloksessa</b><span class="then">Pelti pysyy auki<sup><a class="sO" href="#l1">O1</a></sup></span></div>
+<div><b>Ei sinisiä liekkejä, hiillos hehkuu</b><span class="then">Pelti pienemmälle, ei kiinni<sup><a class="sO" href="#l1">O1</a><a class="sK" href="#l9">K9</a></sup></span></div>
+<div><b>Ei hehkuvia kekäleitä</b><span class="then">Pelti kiinni<sup><a class="sO" href="#l3">O3</a></sup></span></div>
+</div>
+<div class="box warn"><b>Älä:</b> polta yli uunin enimmäismäärän<sup><a class="sK" href="#l6">K6</a><a class="sK" href="#l7">K7</a></sup>; jätä tuhkaluukkua auki (savukaasu kuumenee ja rakenteet heikkenevät<sup><a class="sK" href="#l8">K8</a></sup>); pidä sytytyspeltiä auki pitkään<sup><a class="sK" href="#l7">K7</a></sup>; lämmitä rajusti ensimmäisellä kerralla pitkän tauon jälkeen<sup><a class="sO" href="#l2">O2</a></sup>.</div>
+</section>
+
+<section class="card" id="mittari">
+<h2>Halutessasi: savukaasun lämpömittari</h2>
+<p>Mittari ei ole pakollinen; yllä olevat merkit riittävät. Sen avulla voi kuitenkin verrata lämmityskertoja keskenään.</p>
+<p><b>Paistomittari ei sovi savukaasuun.</b> Esimerkiksi MEATERin perusmallien (Original, Plus, SE) anturi kestää vain 275 °C ympäristölämpöä ja Pro-mallienkin 550 °C<sup><a class="sP" href="#l15">P15</a></sup>, ja johdollisen paistomittarin kärki noin 300 °C ja johto 370 °C<sup><a class="sP" href="#l16">P16</a></sup>. Laboratoriotesteissä varaavien uunien savukaasu nousi standardin mittauspisteessä normaalissa poltossa 240–310 °C:seen, ylikuormitettuna 350–426 °C:seen ja sytytyspelti auki 432–530 °C:seen; savuhormin liitäntäputkessa lukemat olivat vielä korkeampia, jopa 581 °C<sup><a class="sT" href="#l12">T12</a></sup>.</p>
+<p><b>Sopivat mittarit:</b></p>
+<ul class="do">
+<li><b>K-tyypin termoelementti</b> ja siihen sopiva digitaalinen mittari. Esimerkiksi Fluke 53 II kestää K-tyypin antureilla yli 900 °C<sup><a class="sP" href="#l17">P17</a></sup>. Anturin pitää kestää vähintään noin 600 °C. <span class="tag">kokemussääntö</span></li>
+<li><b>Kiinteä savukaasumittari</b> (mitta-alue 50–500 °C, 200 mm anturi kierteellä). Se tarvitsee reiän savukanavaan<sup><a class="sP" href="#l18">P18</a></sup>, joten anna nuohoojan tai muurarin asentaa se. <span class="tag">kokemussääntö</span> Sen asteikko loppuu 500 °C:seen, joten se ei näytä ylikuumenemisen huippuja (testeissä 432–581 °C, yllä). Se riittää normaalin polton vertailuun; jos haluat nähdä myös huiput, valitse K-tyypin anturi, jonka mitta-alue ylittää 600 °C.</li>
+</ul>
+<p><b>Miten luet sitä:</b></p>
+<ul class="do">
+<li>Varaavien tulisijojen suoritustasoilmoituksissa savukaasun <b>keskilämpötila</b> on 131–218 °C; hyötysuhteeltaan parhailla (85–88 %) 131–161 °C<sup><a class="sT" href="#l13">T13</a></sup>. Nämä ovat testien lukemia eri mittauspisteessä, eivät tavoite omalle mittarille.</li>
+<li>Standardin mukaisessa normaalissa poltossa (palamisnopeustesti) <b>huippu oli noin 50 °C keskiarvon yläpuolella</b><sup><a class="sT" href="#l12">T12</a></sup>, ja toisessa laboratoriotestissä noin 45–50 °C<sup><a class="sT" href="#l14">T14</a></sup>. Turvallisuustestissä (lisää puuta, kovempi veto) huippu oli yli 100 °C normaalipolton keskiarvon yläpuolella, ja sytytyspelti auki vielä korkeammalla<sup><a class="sT" href="#l12">T12</a></sup>.</li>
+<li>Kirjaa joka kerta puumäärä ja korkein lukema. <b>Jos huippu nousee selvästi tavallista korkeammaksi</b> samalla puumäärällä, se voi viitata liian suureen puumäärään, liian kovaan vetoon tai auki jääneeseen sytytyspeltiin. Lukema ei kerro, mikä niistä on syynä: tarkista ne kaikki. <span class="tag">kokemussääntö</span></li>
+<li>Mittarin paikka vaikuttaa lukemaan: savuhormin liitäntäputkessa lukema oli testeissä 10–51 °C suurempi kuin standardin mittauspisteessä<sup><a class="sT" href="#l12">T12</a></sup>. Vertaa vain saman mittarin lukemia keskenään.</li>
+<li>Suomalaista virallista tavoitelämpötilaa kotikäyttöön ei löytynyt.</li>
+</ul>
+</section>
+
+<section class="card" id="lahteet">
+<h2>Lähteet</h2>
+<p class="small">Uunit ovat pääosin samanlaisia, mutta yksi asia vaihtelee selvästi: lämmityskerran enimmäispuumäärä. Siksi se on ainoa kohta, jossa ohje käskee katsomaan oman uunin ohjeesta. Tulikivi Kermansavi -takkaleivinuuneissa ei saa polttaa puuta itse leivinuunissa<sup><a class="sK" href="#l8">K8</a></sup>; tämä ohje koskee leivinuunia, jonka pesässä poltetaan.</p>
+<h3 class="srcgroup">T – Tutkimus ja mittaus</h3>
+<ol class="src">
+<li id="l12"><b>T12</b> Tampereen teknillinen yliopisto: Flue gas temperatures of fireplaces, PALO 2133/2012. <a href="https://psr.fi/loppuraportit/2012_23_SMDno-2011-51.pdf">PDF</a></li>
+<li id="l13"><b>T13</b> Varaavien tulisijojen suoritustasoilmoitukset (EN 15250), savukaasun keskilämpötila ja hyötysuhde: Tulikivi <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2942179&amp;ticket=6b3f17ab270a46ad2404279a4e1ed5a2">TU2200</a> 143 °C 87 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2941804&amp;ticket=f022e5bd1d1b816589cbc9a21dd6829f">TU2200T</a> 168 °C 83 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2944697&amp;ticket=bfaa50e0738f2f9e8a13450359593c25">TU-V-DT-1800</a> 131 °C 85 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2943664&amp;ticket=f89db9472a482497f476673d30ad9143">TUS-V-T-1800</a> 190 °C 83 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=14847647&amp;ticket=f17c2e5d2a257dc60f540b5fbc007cbd">Kaila/Rosamo</a> 151 °C 87 %, <a href="https://tulituote.com/wp-content/uploads/2023/04/Aava-16-Suoritustasoilmoitus.pdf">Aava 16</a> 193 °C 78 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2943196&amp;ticket=13c9cdc0fd6fb3491ad46705fd6f38b7">TLU2637/11</a> 178 °C 83 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2943637&amp;ticket=a98197a9b07296001f9ed41a156f3689">KTU1337/91</a> 218 °C 79 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=18560071&amp;ticket=da1466932b681465506f13b82a56ec7d">KTLU2037/91–92</a> 197 °C 80 %; Nordpeis <a href="https://assetstore.nordpeis.com/hcms/v2.4/entity/document/325957/storage/MzI1OTU3LzAvbWFzdGVy">Salzburg M II + 1</a> 133 °C 85,3 % ja <a href="https://assetstore.nordpeis.com/hcms/v2.4/entity/document/326029/storage/MzI2MDI5LzAvbWFzdGVy">Salzburg XL</a> 161 °C 87,6 %.</li>
+<li id="l14"><b>T14</b> Kortelainen ym. 2018, Fuel 233: Tulikivi-vuolukivitakan savukaasu, keskiarvo 151–168 °C ja huiput 195–217 °C. <a href="https://erepo.uef.fi/bitstreams/ab741e1f-c068-4365-aee0-7f30aaa51278/download">PDF</a></li>
+<li id="l20"><b>T20</b> Nussbaumer ym. 2008: Influence of ignition and operation type on particle emissions from residential wood combustion. 16th European Biomass Conference. <a href="https://czysteogrzewanie.pl/wp-content/uploads/2013/01/top-down-fire-switzerland.pdf">PDF</a></li>
+<li id="l21"><b>T21</b> Tissari 2008: Fine particle emissions from residential wood combustion, väitöskirja, Kuopion yliopisto (perinteinen ja moderni varaava uuni). <a href="https://erepo.uef.fi/bitstreams/377b2d00-2ff0-44b9-8d3e-454c25bf0da3/download">PDF</a></li>
+<li id="l22"><b>T22</b> Mack, Hartmann, Schön (TFZ) 2019: Influence of user behaviour on emissions from firewood stoves. 27th European Biomass Conference (kamiina). <a href="https://www.tfz.bayern.de/mam/cms08/festbrennstoffe/dateien/cp_influence_of_user_behaviour_on_emissions_from_firewood_stoves_-_eu_bc_e_lisbon_2019.pdf">PDF</a></li>
+<li id="l23"><b>T23</b> Tissari ym. 2019, Atmosphere 10:775: puun kosteus ja saunan kiukaan päästöt. <a href="https://doi.org/10.3390/atmos10120775">Artikkeli</a></li>
+<li id="l24"><b>T24</b> Kortelainen 2019: väitöskirja, Itä-Suomen yliopisto (moderni varaava uuni). <a href="https://www.atm.helsinki.fi/faar/reportseries/rs-217.pdf">PDF</a></li>
+<li id="l25"><b>T25</b> Reichert ja Schmidl 2023, Energies 16:1388: katsaus käyttäjän toiminnan vaikutuksesta tulisijojen päästöihin. <a href="https://doi.org/10.3390/en16031388">Artikkeli</a></li>
+</ol>
+<h3 class="srcgroup">O – Oppaat</h3>
+<ol class="src">
+<li id="l1"><b>O1</b> VTT: Varaavien uunien lämmitysohjeita (2004). <a href="https://sarjaweb.vtt.fi/julkaisut/muut/2004/VTT_Pokkoa_pesaan1.pdf">PDF</a></li>
+<li id="l2"><b>O2</b> VTT-R-10553-08: Tehokas ja ympäristöä säästävä tulisijalämmitys. <a href="https://sarjaweb.vtt.fi/julkaisut/muut/2008/VTT-R-10553-08.pdf">PDF</a></li>
+<li id="l3"><b>O3</b> HSY: Opas puunpolttoon. <a href="https://jakobstad.fi/wp-content/uploads/2022/11/HSY141_Opas_puunpolttoon.pdf">PDF</a></li>
+<li id="l4"><b>O4</b> RIL: Tulisijan valinta- ja käyttöopas 2021. <a href="https://media.voog.com/0000/0038/9174/files/RIL%20Tulisijan%20valinta-%20j%20a%20k%C3%A4ytt%C3%B6opas%202021.pdf">PDF</a></li>
+<li id="l5"><b>O5</b> YTV, ympäristöministeriö ja STM: Savumerkit (2003). <a href="https://www.aanekoski.fi/files/asuminen/dokumentit/puunpoltto-opas.pdf">PDF</a></li>
+</ol>
+<h3 class="srcgroup">K – Uunien käyttöohjeet</h3>
+<ol class="src">
+<li id="l6"><b>K6</b> Tulikivi KO1135: liesi- ja leivinuunien käyttöohje (LU2800, Lasse/Liisa). <a href="https://spako.ru/storage/manuals/manuals/KO1135_Cookstove_Bakoven_Manual.pdf">PDF</a></li>
+<li id="l7"><b>K7</b> Tulikivi: takkojen ja takkaleivinuunien käyttöohje (Kerkkä, Kataja, Kanerva, Pieta, Kaisla). <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;ticket=1557dd7374f97506dfd91c8d7928c3cb&amp;type=original&amp;uuid=9485111">PDF</a></li>
+<li id="l8"><b>K8</b> Tulikivi Kermansavi KO1015: käyttöohje. <a href="https://spako.ru/storage/manuals/manuals/KO1015_User_Manual_Kermansavi_022022.pdf">PDF</a></li>
+<li id="l9"><b>K9</b> Tiileri: Lyydia-leivinuunin käyttöohje. <a href="https://tiileri.fi/wp-content/uploads/2024/07/ok-Lyydia.pdf">PDF</a></li>
+<li id="l10"><b>K10</b> Tiileri: Tuulia-takkaleivinuunin käyttöohje. <a href="https://tiileri.fi/wp-content/uploads/2024/07/ok-2022-Tuulia.pdf">PDF</a></li>
+</ol>
+<h3 class="srcgroup">P – Mittarien tuotetiedot</h3>
+<ol class="src">
+<li id="l15"><b>P15</b> MEATER: lämpötilarajat (Original/Plus/SE: ympäristö enintään 275 °C). <a href="https://support.meater.com/hc/en-us/articles/37452047149851">Sivu</a></li>
+<li id="l16"><b>P16</b> ThermoWorks: johdollinen anturi (kärki 300 °C, johto 370 °C). <a href="https://www.thermoworks.com/products/tx-1001x-op">Sivu</a></li>
+<li id="l17"><b>P17</b> Fluke 53 II -lämpömittari. <a href="https://fluke.com/fi-fi/tuote/lampotilan-mittaus/infrapunalampomittarit/fluke-53-ii">Sivu</a></li>
+<li id="l18"><b>P18</b> Suomen Lämpömittari: savukaasumittari 50–500 °C, L200. <a href="https://www.k-rauta.fi/tuote/savukaasumittari-63-suomen-lampomittari-14-50-500c-l200mm/6438056103248">Sivu</a></li>
+</ol>
+<h3 class="srcgroup">H – Heikot lähteet</h3>
+<ol class="src">
+<li id="l11"><b>H11</b> Muuraus- ja laattatyö: Miten leivinuuni toimii (blogi). <a href="https://www.muurausjalaattatyo.fi/miten-leivinuuni-toimii/">Sivu</a></li>
+<li id="l19"><b>H19</b> hearth.com wiki: Prevent puffback (keskustelupalstan wiki, heikko lähde). <a href="https://www.hearth.com/talk/wiki/prevent-puffback-aka-flashback">Sivu</a></li>
+</ol>
+<p class="small">Koottu 29.11.2026. Ohje ei korvaa uunisi valmistajan ohjetta silloin, kun ne poikkeavat toisistaan.</p>
+</section>
+</main>
+
+</body>
+</html>
