@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:16px 16px 96px}
+main{max-width:640px;margin:0 auto;padding:16px 16px 32px}
 h1{font-size:1.6rem;line-height:1.2;margin:8px 0 6px}
 h2{font-size:1.2rem;margin:0 0 8px}
 p{margin:.5em 0}
@@ -33,12 +33,6 @@ ol.do li,ul.do li{margin:.45em 0}
 .see b{display:block}
 .see .then{color:var(--muted)}
 .see .then::before{content:"→ ";color:var(--accent)}
-details{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
-summary{cursor:pointer;color:var(--accent2);font-weight:600}
-.timer{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:10px;justify-content:center}
-.timer button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:var(--ontext)}
-.timer button.sec{background:var(--tag);color:var(--text);border:1px solid var(--line)}
-.timer output{font-variant-numeric:tabular-nums;font-weight:700;min-width:6.5em;text-align:center}
 .src li{margin:.4em 0;font-size:.9rem;word-break:break-word}
 .small{font-size:.88rem;color:var(--muted)}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
@@ -122,9 +116,7 @@ th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
 <li>Mittaa paistolämpö <b>arinalämpömittarilla</b> (uunin pohjalle laitettava mittari), kun pellit on suljettu<sup><a href="#l8">8</a></sup>. Siitä näet, mihin lämpöön puumääräsi riitti<sup><a href="#l10">10</a></sup>; seuraavalla kerralla tiedät, paljonko puuta tarvitset.</li>
 <li>Ruisleipää, karjalanpiirakoita tai pizzaa varten uuni kannattaa yleensä lämmittää jo <b>edellisenä päivänä</b><sup><a href="#l2">2</a></sup>.</li>
 </ol>
-<details><summary>Ilman mittaria: jauhotesti</summary>
-<p>Ripottele jauhoja uunin pohjalle. Jos ne ruskistuvat tasaisesti 10–15 sekunnissa, lämpö sopii; jos ne palavat heti, uuni on liian kuuma<sup><a href="#l11">11</a></sup>. <span class="tag">heikko lähde: kaupan blogi</span></p>
-</details>
+<p><b>Ilman mittaria, jauhotesti:</b> Ripottele jauhoja uunin pohjalle. Jos ne ruskistuvat tasaisesti 10–15 sekunnissa, lämpö sopii; jos ne palavat heti, uuni on liian kuuma<sup><a href="#l11">11</a></sup>. <span class="tag">heikko lähde: kaupan blogi</span></p>
 </section>
 
 <section class="card" id="merkit">
@@ -193,27 +185,5 @@ th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertic
 </section>
 </main>
 
-<div class="timer" role="region" aria-label="Lämmityksen ajastin">
-<button id="start" type="button">Sytytetty nyt</button>
-<output id="elapsed" aria-live="polite">–</output>
-<button id="reset" class="sec" type="button">Nollaa</button>
-</div>
-<script>
-(function(){
-  var K='leivinuuni-sytytetty', out=document.getElementById('elapsed');
-  function get(){try{return +localStorage.getItem(K);}catch(e){return mem;}}
-  function set(v){mem=v;try{v?localStorage.setItem(K,v):localStorage.removeItem(K);}catch(e){}}
-  var mem=0;
-  function show(){
-    var t=get();
-    if(!t){out.textContent='–';return;}
-    var m=Math.max(0,Math.floor((Date.now()-t)/60000)), h=Math.floor(m/60);
-    out.textContent=(h?h+' h ':'')+(m%60)+' min';
-  }
-  document.getElementById('start').onclick=function(){set(Date.now());show();};
-  document.getElementById('reset').onclick=function(){set(0);show();};
-  show(); setInterval(show,20000);
-})();
-</script>
 </body>
 </html>
