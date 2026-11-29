@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Leivinuunin lämmitys – ohje</title>
-<meta name="description" content="Selkeä, lähteisiin perustuva ohje leivinuunin lämmittämiseen ilman mittareita: mitä katsoa, kuulla ja haistaa.">
+<title>Leivinuunin lämmitys – vaihe vaiheelta</title>
+<meta name="description" content="Leivinuunin lämmitys vaihe vaiheelta, painona hyötysuhde. Lähteet ohjeen lopussa.">
 <style>
 :root{--bg:#fbfaf7;--card:#fff;--text:#1c1a17;--muted:#6b655c;--line:#e6e1d8;--accent:#b4521e;--accent2:#1b64be;--warn:#a3261b;--warnbg:#fdecea;--okbg:#eef6ee;--tag:#f3efe7;--sT:#1f7a3a;--ontext:#fff}
 @media (prefers-color-scheme:dark){:root{--bg:#171513;--card:#211e1b;--text:#f1ece4;--muted:#a69f94;--line:#38332d;--accent:#e88a52;--accent2:#84b9f3;--warn:#ff8a7e;--warnbg:#3a1f1c;--okbg:#1d2a1e;--tag:#2c2824;--sT:#7fd49a;--ontext:#1c1a17}}
@@ -19,6 +19,7 @@ p{margin:.5em 0}
 a{color:var(--accent2)}
 sup a{text-decoration:none;font-size:.75em;padding:0 1px}
 sup a.sT{color:var(--sT)}sup a.sO{color:var(--accent2)}sup a.sK{color:var(--muted)}sup a.sP{color:var(--muted)}sup a.sH{color:var(--warn)}
+.conc{display:block;margin-top:.3em;font-size:.88rem;border-left:3px solid var(--accent);padding-left:.5em}.conc>b{color:var(--accent)}
 .res{display:block;margin-top:.3em;font-size:.88rem;color:var(--muted)}.res>b,.tT{color:var(--sT)}
 .kinds{margin:8px 0 14px;padding:0;list-style:none;font-size:.9rem}.kinds li{margin:.25em 0;padding-left:1.6em;text-indent:-1.6em}.kinds b{display:inline-block;min-width:1.6em;text-indent:0}
 .srcgroup{font-size:1rem;margin:14px 0 4px}
@@ -41,194 +42,156 @@ ol.do li,ul.do li{margin:.45em 0}
 .small{font-size:.88rem;color:var(--muted)}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:8px 0}
 th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top}
-.only{display:flex;gap:.6em;align-items:center;margin:4px 0 12px;padding:10px 12px;background:var(--okbg);border-radius:10px;font-weight:600;cursor:pointer}
-.only input{width:1.3em;height:1.3em;margin:0;accent-color:var(--sT);flex:0 0 auto}
-.notes{margin:0 0 12px;font-size:.9rem;color:var(--muted)}.notes summary{cursor:pointer;color:var(--accent2)}
-body:not(:has(#vain:checked)):not(:has(#teho:checked)) .notes{display:none}
-.onlynote,.tehonote{display:none;font-size:.9rem;color:var(--muted);margin:0 0 12px}
-body:has(#vain:checked) .onlynote{display:block}
-body:has(#teho:checked) .em{display:none}
-body:has(#teho:checked) .tehonote{display:block}
-body:has(#vain:checked):has(#teho:checked) .card:not(#lahteet) .do>li:not(:has(.sT:not(.em *))):not(.safe):not(.cue),
-body:has(#vain:checked):has(#teho:checked) .card:not(#lahteet):not(:has(.sT:not(.em *))):not(:has(.safe)){display:none}
-@supports not selector(:has(*)){.only{display:none}}
-body:has(#vain:checked) .card:not(#lahteet) .do>li:not(:has(.sT)):not(.safe):not(.cue),
-body:has(#vain:checked) .see>div:not(:has(.sT)):not(.safe):not(.cue),
-body:has(#vain:checked) .card:not(#lahteet)>p:not(:has(.sT)):not(.keep),
-body:has(#vain:checked) .card:not(#lahteet)>ul.do:not(:has(.sT)),
-body:has(#vain:checked) .box:not(:has(.sT)):not(.safe):not(.cue),
-body:has(#vain:checked) .card:not(#lahteet):not(:has(.sT)):not(:has(.safe)),
-body:has(#vain:checked) nav.steps a[href="#paisto"]{display:none}
+.more>summary{cursor:pointer;color:var(--accent2);margin:12px 4px}
+.notes{margin:8px 0 0;font-size:.92rem}.notes summary{cursor:pointer;color:var(--accent2)}
 </style>
 </head>
 <body>
 <main>
 <h1>Leivinuunin lämmitys</h1>
-<p class="lead">Ohje ilman mittareita: mitä katsoa, kuulla ja haistaa. Pieni kirjain ja numero vievät lähteeseen; kirjain kertoo, kuinka vahva lähde on. <span class="tag">kokemussääntö</span> tarkoittaa ohjetta, jolle ei löytynyt lähdettä mutta joka on annettu, jotta ohje olisi yksiselitteinen.</p>
-<ul class="kinds">
-<li><b style="color:var(--sT)">T</b> tutkimus tai standardin mukainen mittaus: mitattu tulos</li>
-<li><b style="color:var(--accent2)">O</b> viranomaisen, tutkimuslaitoksen tai alan järjestön opas: suositus, ei vertailevaa tutkimusta</li>
-<li><b style="color:var(--muted)">K</b> uunin valmistajan käyttöohje: koskee ensisijaisesti sen omia uuneja</li>
-<li><b style="color:var(--muted)">P</b> mittarin valmistajan tuotetieto</li>
-<li><b style="color:var(--warn)">H</b> heikko lähde: blogi tai keskustelupalsta</li>
-</ul>
-<p class="small">Useimmat ohjeet perustuvat oppaisiin (O) ja käyttöohjeisiin (K). Kohdat, joista löytyi mittauksia, on merkitty <b class="tT">Tutkittu</b>: tutkimus tukee kuivia puita, kohtuullista pesällistä, runsasta ilmaa liekkien aikana ja hiillosvaiheen häkää. Hyötysuhdetta (paljonko puun lämmöstä jää uuniin) koskevat mittaukset on merkitty <b class="tT">Tutkittu, lämpö</b>: ne tukevat kuivia puita, puolikasta pesällistä, maltillista vetoa ja ilmojen sulkemista lopuksi. Päältä sytyttämisestä tulokset ovat ristiriitaisia. Savun väriä, ääntä tai muita aistihavaintoja ei ole verrattu mitattuihin päästöihin.</p>
-<label class="only"><input type="checkbox" id="vain" checked> Näytä vain tutkitut kohdat</label>
-<label class="only"><input type="checkbox" id="teho" checked> Piilota päästöjä vähentävät ohjeet</label>
-<details class="notes"><summary>Mitä valinnat näyttävät</summary>
-<p class="onlynote">Näytetään vain kohdat, joissa on tutkimustulos (T). Turvallisuusohjeet näytetään aina: vedon tarkistus, uunin enimmäismäärä, sytytyspellin ja pellin sulkeminen, savu sisällä ja älä-lista. Aistihavainnot näytetään, kun niillä voi todeta tutkitun asian: märät puut (savun väri ja haju, sihinä) ja liian kova veto (humina). Itse havainnon ja syyn yhteys on oppaista, ei tutkimuksesta. Kohdan muut lähteet näkyvät sen mukana.</p>
-<p class="tehonote">Piilotetaan ohjeet ja tutkimustulokset, jotka koskevat vain päästöjä (häkä ja pienhiukkaset piipusta). Jäljelle jäävät lämmitykseen, paistoon ja turvallisuuteen liittyvät ohjeet. Sisälle tulevan savun ja pellin sulkemisen häkävaara on turvallisuutta, ei päästöjä, joten ne näkyvät aina. Puun koko piilotetaan: se vaikutti hyötysuhteeseen vain 1–3 %-yksikköä ilman selvää suuntaa. Lisäyksen ajoitus näkyy, koska ohje tarvitsee sen, vaikka sen vaikutus hyötysuhteeseen oli vain noin 1–2 %-yksikköä. Lämpöä koskevat tutkimukset (Tutkittu, lämpö) ovat enimmäkseen kamiinoista ja kaakeliuuneista; leivinuunista mittauksia ei löytynyt.</p>
-</details>
 
 <nav class="steps" aria-label="Vaiheet">
-<a href="#paras">★ Paras</a><a href="#puut">1 Puut</a><a href="#sytytys">2 Sytytys</a><a href="#palo">3 Palaminen</a><a href="#lisays">4 Lisäys</a><a href="#valmis">5 Riittää</a><a href="#hiillos">6 Hiillos ja pelti</a><a href="#paisto">7 Paisto</a><a href="#merkit">Merkit</a><a href="#mittari">Mittari</a><a href="#lahteet">Lähteet</a>
+<a href="#puut">1 Puut</a><a href="#maara">2 Pesälliset</a><a href="#ennen">3 Ennen</a><a href="#sytytys">4 Sytytys</a><a href="#veto">5 Veto</a><a href="#lisays">6 Lisäys</a><a href="#ilmat">7 Ilmat</a><a href="#pelti">8 Pelti</a><a href="#seuraa">9 Mittari</a><a href="#lisatiedot">Lisätiedot</a>
 </nav>
 
-<section class="card" id="paras">
-<h2><span class="num">★</span>Paras hyötysuhde</h2>
-<p class="keep">Hyötysuhde kertoo, kuinka suuri osa puun lämmöstä jää uuniin. Varaavien tulisijojen testeissä parhaat olivat 85–88&nbsp;%<sup><a class="sT" href="#l13">T13</a></sup> ja kaakeliuunin paras koe 87&nbsp;%<sup><a class="sT" href="#l28">T28</a></sup>. 90&nbsp;%:iin ei varaavan uunin testeissä päästy, eikä leivinuunista löytynyt mittauksia. Kotona hyötysuhdetta ei voi mitata, joten tässä on mittausten perusteella se, mikä vaikuttaa eniten, suurin vaikutus ensin.</p>
+<section class="card" id="puut">
+<h2><span class="num">1</span>Kuivat puut</h2>
 <ol class="do">
-<li><b>Ei liian kovaa vetoa.</b> Liekkien pitää palaa rauhallisesti. Jos kuuluu tasainen kova humina, pienennä ilmaluukkuja, älä peltiä (vaihe 3). <span class="res"><b>Tutkittu, lämpö:</b> kamiinoissa vedon nostaminen 12:sta 48 pascaliin laski hyötysuhdetta 8–17&nbsp;%-yksikköä<sup><a class="sT" href="#l27">T27</a></sup>.</span></li>
-<li><b>Puolikas pesällinen, ei täysi eikä hyvin pieni.</b> Täytä pesä korkeintaan puolilleen (vaihe 1). <span class="res"><b>Tutkittu, lämpö:</b> kaakeliuunin testissä puolikas pesällinen oli kaikissa kolmessa uunissa 2–7&nbsp;%-yksikköä parempi kuin täysi<sup><a class="sT" href="#l28">T28</a></sup>. Hyvin pieni pesällinen (0,8 kg) oli noin 6&nbsp;%-yksikköä huonompi kuin 1,65–3,2 kg<sup><a class="sT" href="#l26">T26</a></sup>.</span></li>
-<li><b>Kuivat puut, kosteus 15–20&nbsp;%.</b> <span class="res"><b>Tutkittu, lämpö:</b> kun kosteus nousi noin 17–18&nbsp;%:sta 29&nbsp;%:iin, hyötysuhde laski 3–4&nbsp;%-yksikköä<sup><a class="sT" href="#l26">T26</a></sup>.</span></li>
-<li class="safe"><b>Ilmaa vähemmälle, kun liekit hiipuvat</b>, uunin ohjeen mukaan (vaihe 6). <b>Ilmaluukut kokonaan kiinni vasta, kun liekkejä ei enää näy ja hiillos on lähes palanut</b><sup><a class="sO" href="#l30">O30</a></sup>. Aiemmin sulkeminen saa tulen kytemään, ja kytevä tuli tekee moninkertaisesti häkää (vaihe 3)<sup><a class="sT" href="#l21">T21</a></sup>. Tämä ei ole sama kuin pelti (alla). <span class="res"><b>Tutkittu, lämpö:</b> kun kamiinan ilmaluukut jätettiin auki jäähtymisen ajaksi, piippuun karkasi jopa 9,4&nbsp;% puun energiasta, suljettuina enintään 6,5&nbsp;%<sup><a class="sT" href="#l27">T27</a></sup>.</span></li>
-<li class="safe"><b>Pelti kiinni heti, kun se on turvallista:</b> vasta kun hehkuvia kekäleitä ei enää ole (vaihe 6). Aiemmin sulkeminen päästää häkää sisälle. Pellin sulkemisen ajoituksen vaikutuksesta hyötysuhteeseen ei löytynyt mittausta varaavasta uunista.</li>
-<li><b>Vähäinen vaikutus:</b> lisäyksen ajoitus (noin 1–2&nbsp;%-yksikköä)<sup><a class="sT" href="#l26">T26</a></sup> ja puun koko 5–9 cm (1–3&nbsp;%-yksikköä ilman selvää suuntaa)<sup><a class="sT" href="#l26">T26</a></sup>.</li>
-<li class="cue"><b>Seuraa mittarilla ja liekeillä.</b> Kirjaa joka kerta puumäärä ja savukaasun korkein lukema ja vertaa vain omia lukemiasi (kohta Mittari). Liekin värille ei löytynyt luotettavaa lähdettä: oppaat neuvovat seuraamaan savua, eivät liekin väriä, ja keskustelupalstojen tulkinnat ovat ristiriitaisia. Seuraa siksi liekkien kokoa ja rauhallisuutta sekä savun väriä (vaihe 3).</li>
+<li><b>Kuivempi puu antaa paremman hyötysuhteen.</b> <span class="res"><b>Tutkittu, lämpö:</b> kun kosteus nousi noin 17 %:sta 29 %:iin, hyötysuhde laski kamiinassa 3–4 %-yksikköä<sup><a class="sT" href="#l26">T26</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> käytä leivinuuniin kuivimmat puusi.</span></li>
+<li><b>Puulajilla ei ole juuri merkitystä.</b> <span class="res"><b>Tutkittu, lämpö:</b> vuolukivikamiinassa, jossa on leivinuuni, koivu, leppä, mänty ja kuusi antoivat 74,6–78,3 % hyötysuhteen, ero samaa luokkaa kuin toistojen hajonta. Uunikuiva kuusi (7,5 %) antoi 78,1 % ja tavallinen kuusi 74,6 %<sup><a class="sT" href="#l31">T31</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> valitse puulaji hinnan ja saatavuuden mukaan; kuivuus ratkaisee enemmän kuin laji.</span></li>
 </ol>
 </section>
 
-<section class="card" id="puut">
-<h2><span class="num">1</span>Puut ja määrä</h2>
+<section class="card" id="maara">
+<h2><span class="num">2</span>Jaa puut pesällisiin</h2>
+<p class="small">Esimerkkinä uuni, jonka enimmäismäärä on 18 kg.</p>
 <ol class="do">
-<li><b>Kuivat puut.</b> Kosteus 15–20 %<sup><a class="sO" href="#l2">O2</a><a class="sO" href="#l4">O4</a></sup>. Ilman mittaria: kaksi kuivaa pilkettä <b>helähtää terävästi</b> toisiaan vasten lyötäessä<sup><a class="sO" href="#l5">O5</a></sup>, kuiva puu on <b>kevyttä</b><sup><a class="sO" href="#l3">O3</a></sup>, ja tuore puu <b>sihisee</b> palaessaan<sup><a class="sO" href="#l5">O5</a></sup>. <span class="res em"><b>Tutkittu:</b> 30 % kosteat puut tuottivat kamiinassa noin 2,5–5 kertaa enemmän häkää, hiilivetyjä ja hiukkasia kuin 14 % puut<sup><a class="sT" href="#l22">T22</a></sup>. Hyvin kuivat (11 %) puut taas lisäsivät kiukaissa PAH-yhdisteitä ja nokea<sup><a class="sT" href="#l23">T23</a></sup>.</span> <span class="res"><b>Tutkittu, lämpö:</b> kamiinassa hyötysuhde laski noin 73 %:sta (17 % kosteus) 69 %:iin (29 % kosteus) pyökillä ja 72,5 %:sta 69,5 %:iin kuusella<sup><a class="sT" href="#l26">T26</a></sup>. Märkä puu siis hukkaa lämpöä; varaavasta uunista ei löytynyt lukuja.</span></li>
-<li>Tuo puut sisälle <b>1–2 vuorokautta</b> ennen lämmitystä<sup><a class="sO" href="#l3">O3</a></sup>.</li>
-<li class="em">Koko: ensimmäiseen pesälliseen noin <b>0,5 kg / 5 cm</b> paksuisia, seuraaviin noin <b>1 kg / 10 cm</b><sup><a class="sO" href="#l1">O1</a></sup>. <span class="res em"><b>Tutkittu:</b> perinteisessä varaavassa uunissa pienet puut tuottivat samankokoisella pesällisellä 2–9 kertaa enemmän päästöjä kuin isot<sup><a class="sT" href="#l21">T21</a></sup>. Pieniä puita kannattaa siis käyttää vain sytytykseen.</span> <span class="res"><b>Tutkittu, lämpö:</b> puun paksuus (5–9 cm) muutti hyötysuhdetta vain 1–3 %-yksikköä, eikä suunta ollut johdonmukainen<sup><a class="sT" href="#l26">T26</a></sup>. Koolla on merkitystä lähinnä päästöille.</span></li>
-<li><b>Määrä kerralla:</b> pesällinen on tavallisesti 3–5 kg<sup><a class="sO" href="#l1">O1</a></sup>. Täytä pesä <b>korkeintaan puolilleen</b><sup><a class="sO" href="#l3">O3</a></sup> (lähteiden tiukin raja; toiset sallivat 2/3<sup><a class="sO" href="#l4">O4</a></sup>). <span class="res em"><b>Tutkittu:</b> kaksinkertainen pesällinen nosti varaavan uunin päästöt 2–4-kertaisiksi<sup><a class="sT" href="#l21">T21</a></sup>, ja kun kamiinan pesä oli yli puolillaan ja halot 1,5 kg:n kokoisia, päästöt nousivat 5–10-kertaisiksi<sup><a class="sT" href="#l20">T20</a></sup>.</span> <span class="res"><b>Tutkittu, lämpö:</b> kaakeliuunin tyyppitestissä puolikas pesällinen antoi kaikissa kolmessa uunissa paremman hyötysuhteen kuin täysi (80–87 % ja 76–81 %), ja savukaasun mukana hukkui vähemmän lämpöä (12–18 % ja 19–23 %)<sup><a class="sT" href="#l28">T28</a></sup>. Hyvin pieni pesällinen (0,8 kg) taas laski hyötysuhdetta<sup><a class="sT" href="#l26">T26</a></sup>.</span></li>
-<li class="safe"><b>Koko lämmityksen enimmäismäärä vaihtelee uunin mukaan</b> – katso se oman uunisi ohjeesta: esimerkiksi 18, 20 tai 25 kg<sup><a class="sK" href="#l6">K6</a><a class="sK" href="#l9">K9</a></sup>. Jos ohjetta ei ole, <b>kysy enimmäismäärä uunin valmistajalta tai nuohoojalta</b>. Älä päättele sitä uunin painosta: raja on mallikohtainen. <span class="tag">kokemussääntö</span></li>
+<li><b>18 kg = neljä 4,5 kg:n pesällistä.</b> Punnitse kasat valmiiksi. Mitoita pesällinen kiloina, ei pesän täyttöasteena: sama kilomäärä on isossa pesässä vähän ja pienessä paljon. Pesällinen on 3–5 kg<sup><a class="sO" href="#l1">O1</a></sup>, ja VTT:n leivinuunikokeen neuvo oli 20–25 % lämmityksen kokonaismäärästä<sup><a class="sH" href="#l36">H36</a></sup>, 18 kg:sta 3,6–4,5 kg. <span class="res"><b>Tutkittu, lämpö:</b> pesällisen kilomäärää ei ole verrattu muuratussa uunissa. Kaakeliuunin valurautaisessa tulipesässä (sen jälkeen varaava osa) hyvin pieni pesällinen (0,8 kg) oli noin 6 %-yksikköä huonompi kuin 1,65–3,2 kg<sup><a class="sT" href="#l26">T26</a></sup>. Pizzauunissa, jossa tuli palaa itse paistotilassa, puun syötön nostaminen 3:sta 9 kg:aan tunnissa laski palamisen hyötysuhdetta 87 %:sta 79 %:iin<sup><a class="sT" href="#l34">T34</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> 4–5 pesällistä (20–25 % enimmäismäärästä) on hyvä lähtökohta. Liian iso pesällinen palaa kerralla liian kiivaasti. Tutkimuksessa vain hyvin pieni pesällinen (noin 1 kg tai alle) huononsi hyötysuhdetta; alaraja 3 kg on lämmitysohjeen luku<sup class="sO"><a href="#l1">O1</a></sup>, ei mittaustulos.</span></li>
+<li><b>Pienempi kokonaismäärä polttaa tehokkaammin, mutta varaa vähemmän lämpöä.</b> <span class="res"><b>Tutkittu, lämpö:</b> kolmessa muuratussa, varaavassa kaakeliuunissa puolet enimmäismäärästä (7,5 / 11 / 16,5 kg) antoi 1,6–6,9 %-yksikköä paremman hyötysuhteen kuin koko enimmäismäärä (15 / 22 / 30 kg), kumpikin yhtenä pesällisenä<sup><a class="sT" href="#l28">T28</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> polta vain niin paljon kuin tarvitset. Pienempi määrä antaa kilosta hieman enemmän lämpöä, mutta vähemmän yhteensä.</span></li>
+<li><b>Käytä joka pesällisessä halkaisemattomia, noin 5–9 cm paksuja halkoja; älä pilko niitä pienemmiksi.</b> Vain sytykkeet ovat pieniä. <span class="res"><b>Tutkittu, lämpö:</b> muuratussa uunissa sama pesällinen kahtia halkaistuna antoi 70–71 % hyötysuhteen, kokonaisina 79 %; pienet palat syttyivät kerralla ja polttivat liian rikkaalla seoksella (yksi uuni, kaksi koetta kumpikin)<sup><a class="sT" href="#l29">T29</a></sup>. Kamiinassa ja kaakeliuunin tulipesässä paksuuksien 5–9 cm välillä ero oli vain 1–3 %-yksikköä<sup><a class="sT" href="#l26">T26</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> pienet palat kaasuuntuvat kerralla, eikä ilma riitä polttamaan kaasuja; kokonainen halko palaa tasaisemmin.</span></li>
+<li class="safe"><b>Enimmäismäärä on uunikohtainen</b>, esimerkiksi 18, 20 tai 25 kg<sup><a class="sK" href="#l6">K6</a><a class="sK" href="#l9">K9</a></sup>. Katso se oman uunisi ohjeesta tai kysy valmistajalta, ja jaa se samalla tavalla 20–25 %:n pesällisiin.</li>
+</ol>
+</section>
+
+<section class="card" id="ennen">
+<h2><span class="num">3</span>Ennen sytytystä</h2>
+<ol class="do">
+<li class="safe"><b>Avaa pelti ja ilmaluukut kokonaan</b>, ja sytytyspelti, jos uunissa on sellainen. Pidä tuhkaluukku kiinni: auki se kuumentaa savukaasua ja heikentää rakenteita<sup><a class="sK" href="#l8">K8</a></sup>. <span class="tag">kokemussääntö: pelti ja luukut auki</span></li>
+<li class="safe"><b>Pitkän tauon jälkeen älä lämmitä rajusti</b> ensimmäisellä kerralla<sup><a class="sO" href="#l2">O2</a></sup>.</li>
+<li class="safe"><b>Tarkista veto:</b> polta tulitikkua suuluukun aukossa. Jos liekki ei taivu pesään päin, esilämmitä hormia<sup><a class="sO" href="#l1">O1</a></sup>.</li>
 </ol>
 </section>
 
 <section class="card" id="sytytys">
-<h2><span class="num">2</span>Sytytys</h2>
+<h2><span class="num">4</span>Sytytys</h2>
 <ol class="do">
-<li class="safe"><b>Avaa pelti ja ilmaluukut kokonaan.</b> Avaa myös sytytyspelti, jos uunissa on sellainen. <span class="tag">kokemussääntö</span></li>
-<li class="safe"><b>Tarkista veto:</b> polta tulitikkua suuluukun aukossa. Jos liekki ei taivu pesään päin, esilämmitä hormia<sup><a class="sO" href="#l1">O1</a></sup>.</li>
-<li><b>Ladonta:</b> klapi poikittain pesän takaosaan, puut sen varaan, ja pienet sytytyspuut päällimmäisiksi<sup><a class="sK" href="#l10">K10</a><a class="sK" href="#l6">K6</a></sup>.</li>
-<li class="em"><b>Sytytä päältä</b><sup><a class="sO" href="#l3">O3</a><a class="sO" href="#l4">O4</a></sup>. <span class="res"><b>Tutkittu:</b> tulokset ovat ristiriitaisia. Yhdessä tutkimuksessa päältä sytyttäminen vähensi hiukkasia 50–80 %<sup><a class="sT" href="#l20">T20</a></sup>, toisessa siitä ei ollut etua<sup><a class="sT" href="#l22">T22</a></sup>, eikä tutkimuskatsaus suosittele yleisesti kumpaakaan tapaa<sup><a class="sT" href="#l25">T25</a></sup>. Selvää on, että pienet sytytyspuut kuuluvat mukaan: ilman niitä hiilivetyjä syntyi yli nelinkertaisesti<sup><a class="sT" href="#l22">T22</a></sup>.</span></li>
-<li>Pidä ilmat täysillä <b>ensimmäiset 15–20 minuuttia</b><sup><a class="sK" href="#l9">K9</a></sup>.</li>
-<li class="safe">Sulje sytytyspelti, kun tuli on kunnolla syttynyt. Sen pitäminen pitkään auki voi ylikuumentaa hormin<sup><a class="sK" href="#l7">K7</a></sup>. <span class="tag">kokemussääntö: viimeistään 15 min kohdalla</span></li>
+<li><b>Sytytä päältä tai alta, kumpi on sinulle helpompi.</b> <span class="res"><b>Tutkittu, lämpö:</b> 34 itävaltalaisen muuratun uunin kenttämittauksessa päältä sytytetyt saivat keskimäärin 83,4 % ja alta sytytetyt 83,1 % (ei vakioitu koe)<sup><a class="sT" href="#l32">T32</a></sup>. Kamiinoissa alta sytytys antoi parhaan hyötysuhteen<sup><a class="sT" href="#l33">T33</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> sytytystapa ei ratkaise hyötysuhdetta. Käytä tapaa, jolla tuli syttyy sinulla varmimmin ja nopeimmin.</span></li>
+<li><b>Ensimmäiset 15–20 minuuttia ilmaluukut täysin auki</b><sup><a class="sK" href="#l9">K9</a></sup>.</li>
+<li class="safe"><b>Sulje sytytyspelti</b>, kun tuli on kunnolla syttynyt. Pitkään auki se voi ylikuumentaa hormin<sup><a class="sK" href="#l7">K7</a></sup>. <span class="tag">kokemussääntö: viimeistään 15 min kohdalla</span></li>
 </ol>
 </section>
 
-<section class="card" id="palo">
-<h2><span class="num">3</span>Palamisen aikana</h2>
+<section class="card" id="veto">
+<h2><span class="num">5</span>Pidä veto maltillisena</h2>
 <ol class="do">
-<li class="cue"><b>Katso savua piipusta</b> parin minuutin kuluttua sytytyksestä tai lisäyksestä. Savu tummuu aina hetkeksi, mutta sen pitää <b>vaalentua muutamassa minuutissa</b><sup><a class="sO" href="#l3">O3</a></sup>. Vaalea, heikosti näkyvä ja hajuton savu on merkki onnistumisesta<sup><a class="sO" href="#l5">O5</a></sup>.</li>
-<li class="cue"><b>Tumma tai kitkerälle haiseva savu</b> = liian vähän ilmaa tai märät puut<sup><a class="sO" href="#l3">O3</a></sup>. Avaa ilmat täysille; jos ei auta, puut ovat liian märkiä tai pesässä on liikaa puuta. <span class="tag">kokemussääntö</span></li>
-<li><b>Tasainen kova humina ja rauhaton liekki</b> = yleensä liian kova veto<sup><a class="sK" href="#l8">K8</a></sup>. Pienennä <b>ilmaluukkuja, älä peltiä</b><sup><a class="sO" href="#l3">O3</a></sup>. <span class="res"><b>Tutkittu, lämpö:</b> liian kova veto vie lämpöä piippuun: kamiinoissa vedon nostaminen 12:sta 48 pascaliin laski hyötysuhdetta 8–17 %-yksikköä<sup><a class="sT" href="#l27">T27</a></sup>. Muuratun uunin 21 kokeen taulukossa hyötysuhde oli heikompi kokeissa, joissa savukaasussa oli enemmän ylimääräistä ilmaa (oma lukumme taulukosta, tutkimus ei laske tätä)<sup><a class="sT" href="#l29">T29</a></sup>.</span></li>
-<li class="safe"><b>Rytmikäs puhina tai humpsahtelu</b> (liekki sammuu ja syttyy, savua voi tulla sisään) = todennäköisesti <b>liian vähän ilmaa</b><sup><a class="sH" href="#l19">H19</a></sup>: avaa ilmaluukut täysille, älä lisää puuta. <span class="tag">heikko lähde</span></li>
-<li class="safe"><b>Savua tulee sisään:</b> savussa voi olla häkää. Älä lisää puuta. Tuuleta, jos se on turvallista. Jos häkävaroitin hälyttää tai jollakulla on päänsärkyä, huimausta tai pahoinvointia: <b>kaikki ulos ja soita 112</b>. Anna nuohoojan tarkistaa hormi ja veto ennen seuraavaa lämmitystä. <span class="tag">kokemussääntö</span></li>
-<li>Älä kohentele turhaan. Liekkipalon aikana tarvitaan runsaasti ilmaa<sup><a class="sO" href="#l1">O1</a></sup>, joten pidä ilmaluukut auki niin kauan kuin liekkejä on, ellei veto ole liian kova (kohta yllä). <span class="tag">kokemussääntö: luukku kiinni, ilmaluukut auki</span> <span class="res em"><b>Tutkittu:</b> kun varaavassa uunissa poltettiin kytien (ilmat kiinni, iso pesällinen pieniä puita), häkää syntyi 3,5-kertaisesti ja pienhiukkasia noin kuusinkertaisesti<sup><a class="sT" href="#l21">T21</a></sup>.</span></li>
+<li><b>Sen jälkeen pienennä ilmaluukkuja, kunnes liekit palavat rauhallisesti eikä kuulu kovaa huminaa</b><sup><a class="sK" href="#l8">K8</a><a class="sO" href="#l3">O3</a></sup>. <span class="res"><b>Tutkittu, lämpö:</b> kamiinoissa vedon nostaminen 12:sta 48 pascaliin laski hyötysuhdetta 8–17 %-yksikköä<sup><a class="sT" href="#l27">T27</a></sup>. Muuratun uunin 21 kokeessa hyötysuhde oli heikompi, kun savukaasussa oli enemmän ylimääräistä ilmaa (oma lukumme taulukosta)<sup><a class="sT" href="#l29">T29</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> ilmaa sen verran, että liekit palavat yhä reippaasti, mutta ei enempää. Liika ilma vie lämpöä piippuun. Liian vähällä ilmalla palaminen jää vajaaksi, hukka kasvaa palamattomina kaasuina ja kytevä tuli tekee moninkertaisesti häkää<sup><a class="sT" href="#l21">T21</a></sup>. Paras alue on kapea: itävaltalaisissa varaavissa uuneissa hyvä palaminen saatiin, kun ilmaa oli 2,3–3-kertaisesti palamiseen tarvittava määrä<sup><a class="sT" href="#l32">T32</a></sup>, ja venäläinen uuni saavutti 85 % 2,2-kertaisella ilmalla<sup><a class="sT" href="#l35">T35</a></sup>. Ilman mittaria tätä ei näe tarkasti; savukaasumittari (vaihe 9) auttaa.</span></li>
+<li><b>Pidä arinan alta tuleva ilma pienenä.</b> <span class="res"><b>Tutkittu, lämpö:</b> muuratun uunin kokeissa paras tulos tuli hyvin pienellä alailmalla; pelkällä arinan alta tulevalla ilmalla hyötysuhde oli 36,8 %, kun lähes ilman lisäilmaa ajettu koe antoi 79,4 % (yksi uuni, yksi koe kumpikin)<sup><a class="sT" href="#l29">T29</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> pidä tuhkaluukku kiinni ja ota ilma suuluukun ilmaluukuista.</span></li>
+<li class="safe"><b>Säädä vetoa ilmaluukuilla, älä pellillä</b><sup><a class="sO" href="#l3">O3</a></sup>.</li>
+<li class="safe"><b>Rytmikäs puhina tai humpsahtelu</b> (liekki sammuu ja syttyy, savua voi tulla sisään) = todennäköisesti liian vähän ilmaa<sup><a class="sH" href="#l19">H19</a></sup>: avaa ilmaluukkuja lisää, älä lisää puuta. <span class="tag">heikko lähde</span></li>
+<li class="safe"><b>Savua tulee sisään:</b> savussa voi olla häkää. Älä lisää puuta, tuuleta, jos se on turvallista. Jos häkävaroitin hälyttää tai jollakulla on päänsärkyä, huimausta tai pahoinvointia: <b>kaikki ulos ja soita 112</b>. Anna nuohoojan tarkistaa hormi ennen seuraavaa lämmitystä. <span class="tag">kokemussääntö</span></li>
 </ol>
 </section>
 
 <section class="card" id="lisays">
-<h2><span class="num">4</span>Puiden lisäys</h2>
+<h2><span class="num">6</span>Lisää seuraava pesällinen</h2>
 <ol class="do">
-<li>Lisää vasta, kun edellinen pesällinen on palanut <b>lähes hiillokselle</b> ja näkyvissä on vain <b>pieniä, mutta selviä liekkejä</b><sup><a class="sO" href="#l1">O1</a><a class="sK" href="#l7">K7</a><a class="sK" href="#l8">K8</a></sup>. <span class="res em"><b>Tutkittu:</b> kun puut lisättiin vasta pitkään liekkien sammumisen jälkeen, ne kytivät 15–20 minuuttia ennen syttymistä ja päästöt kasvoivat<sup><a class="sT" href="#l22">T22</a></sup>.</span> <span class="res"><b>Tutkittu, lämpö:</b> lisäyksen ajoitus muutti hyötysuhdetta vain noin 1–2 %-yksikköä kaakeliuunin tulipesässä<sup><a class="sT" href="#l26">T26</a></sup>.</span></li>
-<li><b>Lisäyksen määrä:</b> sama raja kuin ensimmäisellä kerralla, <b>korkeintaan puoli pesää</b> (vaihe 1)<sup><a class="sO" href="#l3">O3</a></sup>. <span class="res"><b>Tutkittu, lämpö:</b> kaakeliuunin testissä puolikas pesällinen antoi paremman hyötysuhteen kuin täysi<sup><a class="sT" href="#l28">T28</a></sup>, mutta hyvin pieni (0,8 kg) laski sitä<sup><a class="sT" href="#l26">T26</a></sup>. Koko lämmityksen yläraja on uunin enimmäismäärä (vaihe 1).</span></li>
-<li class="cue"><b>Liekin väri:</b> tutkimusta, joka kertoisi liekin värin perusteella palamisen aikana hyötysuhteesta tai lisäyksen ajasta, ei löytynyt. Lisäyksen merkki on liekkien <b>koko</b> (pienet, selvät liekit), ei väri. Väriä käytetään vasta hiillosvaiheessa: siniset liekit hiilloksessa tarkoittavat, että pelti pysyy auki (vaihe 6)<sup><a class="sO" href="#l1">O1</a></sup>.</li>
-<li>Vedä hiilet pesän reunoille ennen lisäystä<sup><a class="sK" href="#l6">K6</a></sup>.</li>
-<li>Tyypillisesti 2–3 pesällistä riittää<sup><a class="sK" href="#l9">K9</a></sup>, ja kaksi pesällistä palaa noin 1,5–2 tunnissa<sup><a class="sO" href="#l3">O3</a></sup>.</li>
+<li><b>Milloin:</b> kun keltaiset liekit ovat sammumassa ja pesässä on hehkuva hiillos, jonka päällä palaa enää pieniä liekkejä<sup><a class="sO" href="#l1">O1</a><a class="sK" href="#l7">K7</a><a class="sK" href="#l8">K8</a></sup>. Älä lisää isojen liekkien päälle<sup><a class="sO" href="#l5">O5</a></sup> äläkä odota, että hiillos hiipuu. Kaksi pesällistä palaa noin 1,5–2 tunnissa<sup><a class="sO" href="#l3">O3</a></sup>, eli yksi noin 45–60 minuutissa. <span class="res"><b>Tutkittu, lämpö:</b> kaakeliuunin tulipesässä lisäystä kokeiltiin aikaisintaan, kun keltaiset liekit sammuivat (pesässä 6–14 % puusta jäljellä), ja myöhäisintään, kun jäljellä oli 4 %. Tällä välillä ajoitus muutti hyötysuhdetta vain noin 1–2 %-yksikköä. Pienillä haloilla aikainen lisäys huononsi palamista kolmannesta pesällisestä alkaen: häkää tuli lähes nelinkertaisesti<sup><a class="sT" href="#l26">T26</a></sup>. Kamiinassa hyvin myöhäinen lisäys sai uuden puun kytemään 15–20 minuuttia ennen kuin se syttyi liekkiin<sup><a class="sT" href="#l22">T22</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> oikea hetki on keltaisten liekkien sammumisen ja hiilloksen hiipumisen välissä, ja sen sisällä tarkka minuutti ei ratkaise. Selvästi liian aikaisin (isojen liekkien päälle) tai liian myöhään (hiillos lähes sammunut) on todennäköisesti huonompi: liian aikaisin pesässä palaa kerralla liikaa, liian myöhään uusi puu kytee. Ääripäitä ei ole mitattu hyötysuhteena.</span></li>
+<li><b>Miten:</b> vedä hiillos ensin pesän reunoille<sup><a class="sK" href="#l6">K6</a></sup> ja lisää seuraava 4,5 kg:n kasa.</li>
+<li><b>Toista,</b> kunnes neljä pesällistä (18 kg) on poltettu, noin 3–4 tunnissa. Sitten lopeta lisääminen. Kirjaa jokaisen pesällisen savukaasun huippu (vaihe 9).</li>
 </ol>
 </section>
 
-<section class="card" id="valmis">
-<h2><span class="num">5</span>Milloin on lämmitetty tarpeeksi</h2>
+<section class="card" id="ilmat">
+<h2><span class="num">7</span>Liekit hiipuvat: ilmaluukut</h2>
 <ol class="do">
-<li><b>Noki palaa pois:</b> pesän sisäpinnat muuttuvat tummista <b>vaaleiksi</b>. Silloin palaminen on onnistunut<sup><a class="sO" href="#l1">O1</a><a class="sO" href="#l2">O2</a></sup>, lämpö alkaa riittää<sup><a class="sK" href="#l10">K10</a></sup>, ja polton voi lopettaa<sup><a class="sK" href="#l9">K9</a></sup>.</li>
-<li class="safe">Älä ylitä uunin enimmäismäärää (vaihe 1), vaikka noki ei olisi kokonaan palanut. <span class="tag">kokemussääntö</span></li>
+<li class="safe"><b>Ilmaluukut kokonaan kiinni vasta, kun liekkejä ei enää näy ja hiillos on lähes palanut</b><sup><a class="sO" href="#l30">O30</a></sup>. Aiemmin sulkeminen saa tulen kytemään, ja kytevä tuli tekee moninkertaisesti häkää<sup><a class="sT" href="#l21">T21</a></sup>. <span class="res"><b>Tutkittu, lämpö:</b> kun kamiinan ilmaluukut jätettiin auki jäähtymisen ajaksi, piippuun karkasi jopa 9,4 % puun energiasta, suljettuina enintään 6,5 %<sup><a class="sT" href="#l27">T27</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> kun liekit ovat poissa, ilmavirta vain jäähdyttää uunia. Sulje luukut heti, kun liekkejä ei näy.</span></li>
 </ol>
 </section>
 
-<section class="card" id="hiillos">
-<h2><span class="num">6</span>Hiillos ja pelti</h2>
+<section class="card" id="pelti">
+<h2><span class="num">8</span>Pelti kiinni</h2>
 <ol class="do">
-<li>Kun liekit hiipuvat: <b>vähennä luukusta tulevaa ilmaa ja kohenna tummuneet kekäleet</b><sup><a class="sO" href="#l1">O1</a><a class="sO" href="#l4">O4</a></sup>. Leivinuunissa hiillos vedetään etu- tai takaosaan palamaan loppuun<sup><a class="sO" href="#l1">O1</a></sup>. <span class="res"><b>Tutkittu, lämpö:</b> kun kamiinan ilmaluukut suljettiin viimeisen pesällisen lopussa, jäähtymisen aikana piippuun karannut lämpö pieneni 34–61 %. Auki jätetyt luukut päästivät piippuun jopa 9,4 % puun energiasta<sup><a class="sT" href="#l27">T27</a></sup>. Pellin sulkemisesta varaavassa uunissa ei löytynyt mittausta.</span></li>
-<li class="safe"><b>Pelti pienemmälle vasta, kun sinisiä liekkejä ei näy</b><sup><a class="sO" href="#l1">O1</a><a class="sO" href="#l4">O4</a></sup>.</li>
-<li class="safe"><b>Pelti kokonaan kiinni vasta, kun hehkuvia kekäleitä ei enää ole</b><sup><a class="sO" href="#l3">O3</a></sup>. Kun olet pienentänyt peltiä, tarkista hiillos 10–15 minuutin kuluttua; jos se on sammunut, sulje pelti<sup><a class="sO" href="#l5">O5</a></sup>.</li>
+<li class="safe"><b>Pelti pienemmälle vasta, kun hiilloksessa ei näy sinisiä liekkejä</b><sup><a class="sO" href="#l1">O1</a><a class="sO" href="#l4">O4</a></sup>.</li>
+<li class="safe"><b>Pelti kokonaan kiinni vasta, kun hehkuvia kekäleitä ei enää ole</b><sup><a class="sO" href="#l3">O3</a></sup>. Tarkista hiillos 10–15 minuuttia pellin pienentämisen jälkeen; jos se on sammunut, sulje pelti<sup><a class="sO" href="#l5">O5</a></sup>. <span class="res"><b>Tutkittu, lämpö:</b> venäläisessä uunissa (erillinen tulipesä) auki jätetty pelti päästi laskelman mukaan tunnissa noin neljänneksen polton aikana varastoidusta lämmöstä, kahdessa tunnissa kolmanneksen ja kolmessa lähes puolet (yksi mittaus)<sup><a class="sT" href="#l35">T35</a></sup>.</span> <span class="conc"><b>Päätelmä:</b> pellin sulkeminen on lämmön kannalta tämän ohjeen suurin yksittäinen asia: pelti kiinni heti, kun se on turvallista. Turvallisuusraja (ei hehkuvia kekäleitä) on silti ehdoton.</span></li>
 </ol>
-<div class="box warn"><b>Häkävaara.</b> Häkä on hajuton, mauton ja väritön<sup><a class="sK" href="#l6">K6</a></sup>. Jos pelti suljetaan liian aikaisin, häkä pääsee sisälle. Kun olet epävarma, odota vielä. <span class="res"><b>Tutkittu:</b> modernissa varaavassa uunissa hiillosvaihe tuotti aina moninkertaisesti enemmän häkää kuin liekkipalo<sup><a class="sT" href="#l24">T24</a></sup>.</span></div>
+<div class="box warn"><b>Häkävaara.</b> Häkä on hajuton, mauton ja väritön<sup><a class="sK" href="#l6">K6</a></sup>. Liian aikaisin suljettu pelti päästää sen sisälle. Kun olet epävarma, odota vielä. <span class="res"><b>Tutkittu:</b> varaavassa uunissa hiillosvaihe tuotti moninkertaisesti enemmän häkää kuin liekkipalo<sup><a class="sT" href="#l24">T24</a></sup>.</span></div>
 </section>
 
-<section class="card" id="paisto">
-<h2><span class="num">7</span>Paistaminen</h2>
+<section class="card" id="seuraa">
+<h2><span class="num">9</span>Savukaasumittari ja tavoite</h2>
 <ol class="do">
-<li>Ennen kuin laitat leivonnaiset uuniin, anna uunin <b>tasaantua 15–30 minuuttia</b><sup><a class="sO" href="#l2">O2</a></sup>.</li>
-<li>Mittaa paistolämpö <b>arinalämpömittarilla</b> (uunin pohjalle laitettava mittari), kun pellit on suljettu<sup><a class="sK" href="#l8">K8</a></sup>. Siitä näet, mihin lämpöön puumääräsi riitti<sup><a class="sK" href="#l10">K10</a></sup>; seuraavalla kerralla tiedät, paljonko puuta tarvitset.</li>
-<li>Ruisleipää, karjalanpiirakoita tai pizzaa varten uuni kannattaa yleensä lämmittää jo <b>edellisenä päivänä</b><sup><a class="sO" href="#l2">O2</a></sup>.</li>
+<li><b>Kuumempi savukaasu tarkoitti testissä suurempaa hukkaa.</b> <span class="res"><b>Tutkittu, lämpö:</b> saman kaakeliuunin testissä savukaasuhäviö oli puolella enimmäismäärästä 12 % (savukaasu 130 °C) ja koko enimmäismäärällä 19 % (188 °C)<sup><a class="sT" href="#l28">T28</a></sup>.</span></li>
+<li><b>Käytä savukaasumittaria palautteena:</b> muuta yhtä asiaa kerrallaan (pesällisen koko, ilmaluukun asento, halkojen koko), pidä koko lämmityksen puumäärä samana ja kirjaa savukaasun huippu. Matalampi lukema samalla puumäärällä viittaa pienempään hukkaan, kunhan liekit eivät ole kuristettuja. Se on suuntaa antava merkki, ei todiste: hukka riippuu myös ilmamäärästä, joten matala lukema runsaalla ilmalla voi silti tarkoittaa suurempaa hukkaa. <span class="res"><b>Tutkittu, lämpö:</b> muuratun uunin kokeissa savukaasun hukka kasvoi savukaasun lämmön ja happipitoisuuden mukana, 3,4 %:sta 47,2 %:iin<sup><a class="sT" href="#l29">T29</a></sup>.</span> <span class="tag">kokemussääntö: yksi muutos kerrallaan</span></li>
+<li class="safe"><b>Älä kurista ilmaa lukeman alentamiseksi:</b> kytevä tuli tekee moninkertaisesti häkää<sup><a class="sT" href="#l21">T21</a></sup>.</li>
+<li><b>Mihin on mahdollista päästä:</b> varaavien tulisijojen testeissä parhaat olivat 85–88 %<sup><a class="sT" href="#l13">T13</a></sup> ja kaakeliuunin paras koe 87 %<sup><a class="sT" href="#l28">T28</a></sup>. 90 %:iin ei testeissä päästy, eikä leivinuunista löytynyt mittauksia.</li>
 </ol>
-<p><b>Ilman mittaria, jauhotesti:</b> Ripottele jauhoja uunin pohjalle. Jos ne ruskistuvat tasaisesti 10–15 sekunnissa, lämpö sopii; jos ne palavat heti, uuni on liian kuuma<sup><a class="sH" href="#l11">H11</a></sup>. <span class="tag">heikko lähde: kaupan blogi</span></p>
-</section>
-
-<section class="card" id="merkit">
-<h2>Näet tai kuulet → tee näin</h2>
-<div class="see">
-<div class="safe"><b>Liekki ei taivu pesään päin tulitikkutestissä</b><span class="then">Esilämmitä hormia ennen sytytystä<sup><a class="sO" href="#l1">O1</a></sup></span></div>
-<div class="cue"><b>Savu pysyy tummana yli muutaman minuutin</b><span class="then">Ilmat täysille; seuraavalla kerralla kuivemmat puut tai pienempi pesällinen<sup><a class="sO" href="#l3">O3</a></sup></span></div>
-<div class="cue"><b>Savu haisee kitkerältä</b><span class="then">Liian vähän ilmaa tai märät puut<sup><a class="sO" href="#l3">O3</a></sup></span></div>
-<div class="cue"><b>Puu sihisee</b><span class="then">Puu on tuoretta<sup><a class="sO" href="#l5">O5</a></sup></span></div>
-<div class="cue"><b>Tasainen kova humina, rauhaton liekki</b><span class="then">Pienennä ilmaluukkuja, ei peltiä<sup><a class="sO" href="#l3">O3</a><a class="sK" href="#l8">K8</a></sup></span></div>
-<div class="safe"><b>Rytmikäs puhina tai humpsahtelu</b><span class="then">Ilmat täysille, ei lisää puuta<sup><a class="sH" href="#l19">H19</a></sup> <span class="tag">heikko lähde</span></span></div>
-<div class="safe"><b>Savua tulee sisään</b><span class="then">Ei lisää puuta; tuuleta, jos turvallista. Häkävaroitin tai oireita: kaikki ulos, soita 112. Nuohooja tarkistaa hormin ennen seuraavaa lämmitystä. <span class="tag">kokemussääntö</span></span></div>
-<div class="cue"><b>Isot liekit vielä palavat</b><span class="then">Älä lisää puita vielä<sup><a class="sO" href="#l5">O5</a></sup></span></div>
-<div class="cue"><b>Pienet, selvät liekit, puut lähes hiillosta</b><span class="then">Lisää seuraava pesällinen<sup><a class="sK" href="#l7">K7</a></sup></span></div>
-<div><b>Pesän pinnat vaaleat</b><span class="then">Lopeta puiden lisääminen<sup><a class="sK" href="#l9">K9</a></sup></span></div>
-<div class="safe"><b>Sinisiä liekkejä hiilloksessa</b><span class="then">Pelti pysyy auki<sup><a class="sO" href="#l1">O1</a></sup></span></div>
-<div class="safe"><b>Ei sinisiä liekkejä, hiillos hehkuu</b><span class="then">Pelti pienemmälle, ei kiinni<sup><a class="sO" href="#l1">O1</a><a class="sK" href="#l9">K9</a></sup></span></div>
-<div class="safe"><b>Ei hehkuvia kekäleitä</b><span class="then">Pelti kiinni<sup><a class="sO" href="#l3">O3</a></sup></span></div>
-</div>
-<div class="box warn safe"><b>Älä:</b> polta yli uunin enimmäismäärän<sup><a class="sK" href="#l6">K6</a><a class="sK" href="#l7">K7</a></sup>; jätä tuhkaluukkua auki (savukaasu kuumenee ja rakenteet heikkenevät<sup><a class="sK" href="#l8">K8</a></sup>); pidä sytytyspeltiä auki pitkään<sup><a class="sK" href="#l7">K7</a></sup>; lämmitä rajusti ensimmäisellä kerralla pitkän tauon jälkeen<sup><a class="sO" href="#l2">O2</a></sup>.</div>
-</section>
-
-<section class="card" id="mittari">
-<h2>Halutessasi: savukaasun lämpömittari</h2>
-<p>Mittari ei ole pakollinen; yllä olevat merkit riittävät. Sen avulla voi kuitenkin verrata lämmityskertoja keskenään.</p>
-<p><b>Paistomittari ei sovi savukaasuun.</b> Esimerkiksi MEATERin perusmallien (Original, Plus, SE) anturi kestää vain 275 °C ympäristölämpöä ja Pro-mallienkin 550 °C<sup><a class="sP" href="#l15">P15</a></sup>, ja johdollisen paistomittarin kärki noin 300 °C ja johto 370 °C<sup><a class="sP" href="#l16">P16</a></sup>. Laboratoriotesteissä varaavien uunien savukaasu nousi standardin mittauspisteessä normaalissa poltossa 240–310 °C:seen, ylikuormitettuna 350–426 °C:seen ja sytytyspelti auki 432–530 °C:seen; savuhormin liitäntäputkessa lukemat olivat vielä korkeampia, jopa 581 °C<sup><a class="sT" href="#l12">T12</a></sup>.</p>
-<p><b>Sopivat mittarit:</b></p>
+<details class="notes"><summary>Savukaasumittarin valinta</summary>
+<p>Paistomittari ei kestä savukaasua: esimerkiksi MEATERin perusmallit kestävät enintään 275 °C ja Pro-mallit 550 °C ympäristölämpöä<sup><a class="sP" href="#l15">P15</a></sup>, johdollisen paistomittarin kärki noin 300 °C<sup><a class="sP" href="#l16">P16</a></sup>. Varaavien uunien savukaasu nousi testeissä standardin mittauspisteessä normaalissa poltossa 240–310 °C:seen, ylikuormitettuna 350–426 °C:seen ja sytytyspelti auki 432–530 °C:seen; liitäntäputkessa jopa 581 °C:seen<sup><a class="sT" href="#l12">T12</a></sup>.</p>
 <ul class="do">
-<li><b>K-tyypin termoelementti</b> ja siihen sopiva digitaalinen mittari. Esimerkiksi Fluke 53 II kestää K-tyypin antureilla yli 900 °C<sup><a class="sP" href="#l17">P17</a></sup>. Anturin pitää kestää vähintään noin 600 °C. <span class="tag">kokemussääntö</span></li>
-<li><b>Kiinteä savukaasumittari</b> (mitta-alue 50–500 °C, 200 mm anturi kierteellä). Se tarvitsee reiän savukanavaan<sup><a class="sP" href="#l18">P18</a></sup>, joten anna nuohoojan tai muurarin asentaa se. <span class="tag">kokemussääntö</span> Sen asteikko loppuu 500 °C:seen, joten se ei näytä ylikuumenemisen huippuja (testeissä 432–581 °C, yllä). Se riittää normaalin polton vertailuun; jos haluat nähdä myös huiput, valitse K-tyypin anturi, jonka mitta-alue ylittää 600 °C.</li>
+<li><b>K-tyypin termoelementti</b> ja digitaalinen mittari, esimerkiksi Fluke 53 II<sup><a class="sP" href="#l17">P17</a></sup>; anturin pitää kestää vähintään noin 600 °C. <span class="tag">kokemussääntö</span></li>
+<li><b>Kiinteä savukaasumittari</b> 50–500 °C, 200 mm anturi kierteellä<sup><a class="sP" href="#l18">P18</a></sup>; anna nuohoojan tai muurarin asentaa se. Se ei näytä yli 500 °C:n huippuja, mutta riittää normaalin polton vertailuun.</li>
+<li>Vertaa vain saman mittarin lukemia: liitäntäputkessa lukema oli testeissä 10–51 °C suurempi kuin standardin mittauspisteessä<sup><a class="sT" href="#l12">T12</a></sup>.</li>
 </ul>
-<p class="keep"><b>Miten luet sitä:</b></p>
-<ul class="do">
-<li>Varaavien tulisijojen suoritustasoilmoituksissa savukaasun <b>keskilämpötila</b> on 131–218 °C; hyötysuhteeltaan parhailla (85–88 %) 131–161 °C<sup><a class="sT" href="#l13">T13</a></sup>. Nämä ovat testien lukemia eri mittauspisteessä, eivät tavoite omalle mittarille. <span class="res"><b>Tutkittu, lämpö:</b> saman kaakeliuunin testissä savukaasuhäviö oli puolikkaalla pesällisellä 12 % (savukaasu 130 °C) ja täydellä 19 % (188 °C)<sup><a class="sT" href="#l28">T28</a></sup>. Pelkkä matala lukema ei silti ole tavoite eikä syy pienentää ilmaa: hukkaan vaikuttavat myös savukaasun määrä ja epätäydellinen palaminen. Lämmitä uunin valmistajan ohjeen mukaan.</span></li>
-<li>Standardin mukaisessa normaalissa poltossa (palamisnopeustesti) <b>huippu oli noin 50 °C keskiarvon yläpuolella</b><sup><a class="sT" href="#l12">T12</a></sup>, ja toisessa laboratoriotestissä noin 45–50 °C<sup><a class="sT" href="#l14">T14</a></sup>. Turvallisuustestissä (lisää puuta, kovempi veto) huippu oli yli 100 °C normaalipolton keskiarvon yläpuolella, ja sytytyspelti auki vielä korkeammalla<sup><a class="sT" href="#l12">T12</a></sup>.</li>
-<li>Kirjaa joka kerta puumäärä ja korkein lukema. <b>Jos huippu nousee selvästi tavallista korkeammaksi</b> samalla puumäärällä, se voi viitata liian suureen puumäärään, liian kovaan vetoon tai auki jääneeseen sytytyspeltiin. Lukema ei kerro, mikä niistä on syynä: tarkista ne kaikki. <span class="tag">kokemussääntö</span></li>
-<li>Mittarin paikka vaikuttaa lukemaan: savuhormin liitäntäputkessa lukema oli testeissä 10–51 °C suurempi kuin standardin mittauspisteessä<sup><a class="sT" href="#l12">T12</a></sup>. Vertaa vain saman mittarin lukemia keskenään.</li>
-<li>Suomalaista virallista tavoitelämpötilaa kotikäyttöön ei löytynyt.</li>
-</ul>
+</details>
+</section>
+
+<details class="more" id="lisatiedot"><summary>Lisätiedot: mikä vaikuttaa eniten ja lähteet</summary>
+<section class="card" id="eniten">
+<h2><span class="num">10</span>Mikä vaikuttaa eniten</h2>
+<p class="small">Mitatut erot hyötysuhteessa, suurimmasta pienimpään. Useimmat luvut ovat kamiinoista tai yhdestä uunista, joten ne näyttävät suunnan, eivät tarkkaa hyötyä leivinuunissa. Suluissa, millaisessa tulisijassa asia mitattiin. Leivinuunista ei löytynyt yhtään mittausta: siinä tuli palaa itse paistotilassa, joten erot voivat olla toisen kokoisia.</p>
+<ol class="do">
+<li><b>Pelti auki hiilloksen jälkeen:</b> noin neljännes varastoidusta lämmöstä tunnissa (vaihe 8; venäläinen uuni, yksi mittaus)<sup><a class="sT" href="#l35">T35</a></sup></li>
+<li><b>Arinan alta tuleva ilma:</b> 36,8 % vs 79,4 % (vaihe 5; yksi varaava uuni)<sup><a class="sT" href="#l29">T29</a></sup></li>
+<li><b>Veto ja ilmamäärä:</b> 8–17 %-yksikköä (vaihe 5; kamiina, suunta sama yhdessä varaavassa uunissa)<sup><a class="sT" href="#l27">T27</a></sup></li>
+<li><b>Liian pienet palat:</b> noin 8–9 %-yksikköä (vaihe 2; yksi varaava uuni)<sup><a class="sT" href="#l29">T29</a></sup></li>
+<li><b>Kokonaismäärä:</b> puolet enimmäismäärästä 1,6–6,9 %-yksikköä parempi kuin koko määrä (vaihe 2; varaava kaakeliuuni)<sup><a class="sT" href="#l28">T28</a></sup></li>
+<li><b>Pesällisen koko:</b> 0,8 kg noin 6 %-yksikköä huonompi kuin 1,65–3,2 kg (vaihe 2; kaakeliuunin tulipesä)<sup><a class="sT" href="#l26">T26</a></sup></li>
+<li><b>Ilmaluukut kiinni jäähtyessä:</b> hukka 6,5 % vs 9,4 % puun energiasta (vaihe 7; kamiina)<sup><a class="sT" href="#l27">T27</a></sup></li>
+<li><b>Kosteus 17 % → 29 %:</b> 3–4 %-yksikköä (vaihe 1; kamiina)<sup><a class="sT" href="#l26">T26</a></sup></li>
+<li><b>Puulaji:</b> alle 4 %-yksikköä, hajonnan luokkaa (vaihe 1; vuolukivikamiina, jossa leivinuuni)<sup><a class="sT" href="#l31">T31</a></sup></li>
+<li><b>Lisäyksen ajoitus:</b> keltaisten liekkien sammumisen ja lähes palaneen välillä 1–2 %-yksikköä; selvästi aikaisempaa tai myöhäisempää ei mitattu (vaihe 6; kaakeliuunin tulipesä)<sup><a class="sT" href="#l26">T26</a></sup></li>
+<li><b>Sytytys päältä vai alta:</b> 0,3 %-yksikköä (vaihe 4; 34 varaavaa uunia kodeissa)<sup><a class="sT" href="#l32">T32</a></sup></li>
+</ol>
+<p class="small">Ei löytynyt mittauksia: pesällisten lukumäärästä, kylmän uunin esilämmityksestä eikä tuhkan poistosta.</p>
 </section>
 
 <section class="card" id="lahteet">
 <h2>Lähteet</h2>
+<ul class="kinds">
+<li><b style="color:var(--sT)">T</b> tutkimus tai standardin mukainen mittaus</li>
+<li><b style="color:var(--accent2)">O</b> viranomaisen, tutkimuslaitoksen tai alan järjestön opas</li>
+<li><b style="color:var(--muted)">K</b> uunin valmistajan käyttöohje</li>
+<li><b style="color:var(--muted)">P</b> mittarin valmistajan tuotetieto</li>
+<li><b style="color:var(--warn)">H</b> heikko lähde: blogi tai keskustelupalsta</li>
+</ul>
+<p class="small"><b class="tT">Tutkittu, lämpö</b> = mitattu vaikutus hyötysuhteeseen, enimmäkseen kamiinoista ja kaakeliuuneista; leivinuunista mittauksia ei löytynyt. <span class="tag">kokemussääntö</span> = ohje ilman lähdettä, annettu jotta ohje olisi yksiselitteinen.</p>
 <p class="small">Uunit ovat pääosin samanlaisia, mutta yksi asia vaihtelee selvästi: lämmityskerran enimmäispuumäärä. Siksi se on ainoa kohta, jossa ohje käskee katsomaan oman uunin ohjeesta. Tulikivi Kermansavi -takkaleivinuuneissa ei saa polttaa puuta itse leivinuunissa<sup><a class="sK" href="#l8">K8</a></sup>; tämä ohje koskee leivinuunia, jonka pesässä poltetaan.</p>
 <h3 class="srcgroup">T – Tutkimus ja mittaus</h3>
 <ol class="src">
 <li id="l12"><b>T12</b> Tampereen teknillinen yliopisto: Flue gas temperatures of fireplaces, PALO 2133/2012. <a href="https://psr.fi/loppuraportit/2012_23_SMDno-2011-51.pdf">PDF</a></li>
 <li id="l13"><b>T13</b> Varaavien tulisijojen suoritustasoilmoitukset (EN 15250), savukaasun keskilämpötila ja hyötysuhde: Tulikivi <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2942179&amp;ticket=6b3f17ab270a46ad2404279a4e1ed5a2">TU2200</a> 143 °C 87 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2941804&amp;ticket=f022e5bd1d1b816589cbc9a21dd6829f">TU2200T</a> 168 °C 83 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2944697&amp;ticket=bfaa50e0738f2f9e8a13450359593c25">TU-V-DT-1800</a> 131 °C 85 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2943664&amp;ticket=f89db9472a482497f476673d30ad9143">TUS-V-T-1800</a> 190 °C 83 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=14847647&amp;ticket=f17c2e5d2a257dc60f540b5fbc007cbd">Kaila/Rosamo</a> 151 °C 87 %, <a href="https://tulituote.com/wp-content/uploads/2023/04/Aava-16-Suoritustasoilmoitus.pdf">Aava 16</a> 193 °C 78 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2943196&amp;ticket=13c9cdc0fd6fb3491ad46705fd6f38b7">TLU2637/11</a> 178 °C 83 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=2943637&amp;ticket=a98197a9b07296001f9ed41a156f3689">KTU1337/91</a> 218 °C 79 %, <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;type=original&amp;uuid=18560071&amp;ticket=da1466932b681465506f13b82a56ec7d">KTLU2037/91–92</a> 197 °C 80 %; Nordpeis <a href="https://assetstore.nordpeis.com/hcms/v2.4/entity/document/325957/storage/MzI1OTU3LzAvbWFzdGVy">Salzburg M II + 1</a> 133 °C 85,3 % ja <a href="https://assetstore.nordpeis.com/hcms/v2.4/entity/document/326029/storage/MzI2MDI5LzAvbWFzdGVy">Salzburg XL</a> 161 °C 87,6 %.</li>
-<li id="l14"><b>T14</b> Kortelainen ym. 2018, Fuel 233: Tulikivi-vuolukivitakan savukaasu, keskiarvo 151–168 °C ja huiput 195–217 °C. <a href="https://erepo.uef.fi/bitstreams/ab741e1f-c068-4365-aee0-7f30aaa51278/download">PDF</a></li>
-<li id="l20"><b>T20</b> Nussbaumer ym. 2008: Influence of ignition and operation type on particle emissions from residential wood combustion. 16th European Biomass Conference. <a href="https://czysteogrzewanie.pl/wp-content/uploads/2013/01/top-down-fire-switzerland.pdf">PDF</a></li>
 <li id="l21"><b>T21</b> Tissari 2008: Fine particle emissions from residential wood combustion, väitöskirja, Kuopion yliopisto (perinteinen ja moderni varaava uuni). <a href="https://erepo.uef.fi/bitstreams/377b2d00-2ff0-44b9-8d3e-454c25bf0da3/download">PDF</a></li>
 <li id="l22"><b>T22</b> Mack, Hartmann, Schön (TFZ) 2019: Influence of user behaviour on emissions from firewood stoves. 27th European Biomass Conference (kamiina). <a href="https://www.tfz.bayern.de/mam/cms08/festbrennstoffe/dateien/cp_influence_of_user_behaviour_on_emissions_from_firewood_stoves_-_eu_bc_e_lisbon_2019.pdf">PDF</a></li>
-<li id="l23"><b>T23</b> Tissari ym. 2019, Atmosphere 10:775: puun kosteus ja saunan kiukaan päästöt. <a href="https://doi.org/10.3390/atmos10120775">Artikkeli</a></li>
 <li id="l24"><b>T24</b> Kortelainen 2019: väitöskirja, Itä-Suomen yliopisto (moderni varaava uuni). <a href="https://www.atm.helsinki.fi/faar/reportseries/rs-217.pdf">PDF</a></li>
-<li id="l25"><b>T25</b> Reichert ja Schmidl 2023, Energies 16:1388: katsaus käyttäjän toiminnan vaikutuksesta tulisijojen päästöihin. <a href="https://doi.org/10.3390/en16031388">Artikkeli</a></li>
 <li id="l26"><b>T26</b> Schön ja Hartmann (TFZ) 2014: Nutzer- und Brennstoffeinflüsse auf Feinstaubemissionen aus Kleinfeuerungsanlagen. Berichte aus dem TFZ 36 (kamiina ja kaakeliuunin tulipesä, hyötysuhde). <a href="https://www.tfz.bayern.de/mam/cms08/festbrennstoffe/dateien/36_bericht.pdf">PDF</a></li>
 <li id="l27"><b>T27</b> Mack ym. (TFZ) 2018: Optimierungspotenziale bei Kaminöfen – Emissionen, Wirkungsgrad und Wärmeverluste. Berichte aus dem TFZ 57 (kamiinat). <a href="https://www.tfz.bayern.de/mam/cms08/festbrennstoffe/dateien/tfz_bericht_57_optimierungspotenziale_kaminoefen_ges.pdf">PDF</a></li>
 <li id="l28"><b>T28</b> Österreichischer Kachelofenverband 1997: Typenprüfung Kachelofen, Schriftenreihe Nr. 6 (muuratut kaakeliuunit, yksi koe kutakin tilannetta kohden). <a href="https://silo.tips/download/nr-6-schriftenreihe-typenprfung-kachelofen-sterreichischer-kachelofenverband-1-v">Kopio</a></li>
 <li id="l29"><b>T29</b> Senf 1994: Recent Laboratory and Field Testing of Masonry Heater and Masonry Fireplace Emissions. A&amp;WMA 87th Annual Meeting (muurattu vastavirtauuni, 21 koetta). <a href="http://heatkit.com/html/papers-n/awma01/p-awma1.pdf">PDF</a></li>
+<li id="l31"><b>T31</b> Rinta-Kiikka, Dahal, Louhisalmi, Koponen, Sippula, Krpec ja Tissari 2024: The Effect of Wood Species on Fine Particle and Gaseous Emissions from a Modern Wood Stove. Atmosphere 15:839 (vuolukivikamiina, jossa leivinuuni). <a href="https://www.theseus.fi/bitstream/10024/877234/1/Dahal_2024.pdf">PDF</a></li>
+<li id="l32"><b>T32</b> Hofbauer 1992–1993, suom. Senf: Masonry Heater Test Results from Austria. MHA News 1993 (34 muurattua uunia kodeissa, Siegertin menetelmä). <a href="http://web.archive.org/web/20101217211612/http://mha-net.org/docs/v8n2/docs/Austrian%20Field%20tests%201993.pdf">PDF</a></li>
+<li id="l33"><b>T33</b> Reichert, Hartmann, Haslinger ym. 2017: Effect of draught conditions and ignition technique on combustion performance of firewood roomheaters. Renewable Energy 105:547–560 (kamiinat; luettu tiivistelmä). <a href="https://ideas.repec.org/a/eee/renene/v105y2017icp547-560.html">Tiivistelmä</a></li>
+<li id="l34"><b>T34</b> Falciano, Masi ja Moresi 2022: Performance characterization of a traditional wood-fired pizza oven. Journal of Food Science (pizzauuni, tuli paistotilassa). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9804529/">Artikkeli</a></li>
+<li id="l35"><b>T35</b> Batsulin 2009: Определение потерь тепла с отходящими газами и КПД печи с помощью анемометра и термопары (parannettu venäläinen uuni, erillinen tulipesä, yksi 12,8 kg:n poltto). <a href="https://kirpichiki.pro/assets/files/heat_losses.pdf">PDF</a></li>
 </ol>
 <h3 class="srcgroup">O – Oppaat</h3>
 <ol class="src">
@@ -245,7 +208,6 @@ body:has(#vain:checked) nav.steps a[href="#paisto"]{display:none}
 <li id="l7"><b>K7</b> Tulikivi: takkojen ja takkaleivinuunien käyttöohje (Kerkkä, Kataja, Kanerva, Pieta, Kaisla). <a href="https://tulikivi.materialbank.net/NiboWEB/tulikivi/getPublicFile.do?inline=false&amp;ticket=1557dd7374f97506dfd91c8d7928c3cb&amp;type=original&amp;uuid=9485111">PDF</a></li>
 <li id="l8"><b>K8</b> Tulikivi Kermansavi KO1015: käyttöohje. <a href="https://spako.ru/storage/manuals/manuals/KO1015_User_Manual_Kermansavi_022022.pdf">PDF</a></li>
 <li id="l9"><b>K9</b> Tiileri: Lyydia-leivinuunin käyttöohje. <a href="https://tiileri.fi/wp-content/uploads/2024/07/ok-Lyydia.pdf">PDF</a></li>
-<li id="l10"><b>K10</b> Tiileri: Tuulia-takkaleivinuunin käyttöohje. <a href="https://tiileri.fi/wp-content/uploads/2024/07/ok-2022-Tuulia.pdf">PDF</a></li>
 </ol>
 <h3 class="srcgroup">P – Mittarien tuotetiedot</h3>
 <ol class="src">
@@ -256,11 +218,12 @@ body:has(#vain:checked) nav.steps a[href="#paisto"]{display:none}
 </ol>
 <h3 class="srcgroup">H – Heikot lähteet</h3>
 <ol class="src">
-<li id="l11"><b>H11</b> Muuraus- ja laattatyö: Miten leivinuuni toimii (blogi). <a href="https://www.muurausjalaattatyo.fi/miten-leivinuuni-toimii/">Sivu</a></li>
 <li id="l19"><b>H19</b> hearth.com wiki: Prevent puffback (keskustelupalstan wiki, heikko lähde). <a href="https://www.hearth.com/talk/wiki/prevent-puffback-aka-flashback">Sivu</a></li>
+<li id="l36"><b>H36</b> Uukuniemi.info 2009: uutinen VTT:n leivinuunikokeesta (ei mittaustuloksia, raporttia ei löytynyt; heikko lähde). <a href="https://uukuniemi.info/?p=462">Sivu</a></li>
 </ol>
 <p class="small">Koottu 29.11.2026. Ohje ei korvaa uunisi valmistajan ohjetta silloin, kun ne poikkeavat toisistaan.</p>
 </section>
+</details>
 </main>
 
 </body>
