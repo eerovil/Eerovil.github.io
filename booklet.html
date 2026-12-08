@@ -356,7 +356,9 @@
 </div>
 
 <script type="module">
-import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.449/+esm';
+// Use pdf.js's own browser build: jsDelivr's +esm bundle adds a fake Node `process`,
+// so pdf.js took the Node path and failed with "getBuiltinModule is not a function".
+import * as pdfjs from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.449/build/pdf.min.mjs';
 
 function debug(msg) {
   const t = document.getElementById('errors');
@@ -366,7 +368,7 @@ function debug(msg) {
 
 try {
   debug('Setting workerSrc');
-  pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.449/build/pdf.worker.mjs';
+  pdfjs.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@5.4.449/build/pdf.worker.min.mjs';
 } catch (e) {
   debug('WorkerSrc error: ' + e);
 }
